@@ -280,7 +280,7 @@ function drawBoard(assets, atlases, revealAtlas) {
   }
   mountBoard($("workspaceCanvas"), cards, state.camera, {
     open: task((card) => viewMaterial(card.id, card.asset.version)),
-    menu: (event, card) => openMenu(event, card),
+    menu: openCanvasMenu,
     move: task(async (card, x, y) => {
       const point = [x,y].map((value) => Math.min(20000, Math.max(0, Math.round(value))));
       try {
@@ -308,6 +308,7 @@ function drawBoard(assets, atlases, revealAtlas) {
 function draw(revealAtlas) {
   const query = new URLSearchParams(location.search);
   const folder = state.folders.find((item) => item.id === state.folder);
+  closeMenu();
   paintAlignment();
   $("workspaceStage").hidden = false;
   $("folderGrid").hidden = true;
@@ -317,14 +318,16 @@ function draw(revealAtlas) {
   const atlases = atlasesIn(state.folder);
   const children = foldersIn(state.folder);
   const atRoot = state.folder === ROOT_FOLDER;
-  const isBoard = query.has("board") || Boolean(state.filter) || (!atRoot && children.length === 0);
+  const hasStoredMaterials = direct.length > 0 || atlases.length > 0;
+  const boardRequested = query.has("board") || Boolean(state.filter);
+  const isBoard = atRoot ? hasStoredMaterials && boardRequested : boardRequested || children.length === 0;
   const returnToFolder = isBoard && (atRoot || children.length || state.filter);
   $("parent-link").hidden = atRoot && !isBoard;
   $("parent-link").href = route(returnToFolder ? state.folder : folder.parent || ROOT_FOLDER);
   if (!isBoard) {
     $("folderGrid").hidden = false;
     const cards = children.map((child) => folderCard(child, route(child.id)));
-    if (direct.length || atlases.length) cards.unshift(folderCard(folder, route(folder.id, { board: true }), true));
+    if (hasStoredMaterials) cards.unshift(folderCard(folder, route(folder.id, { board: true }), true));
     $("folderGrid").replaceChildren(...cards);
     return;
   }
@@ -389,13 +392,35 @@ function createAtlas(ids = [...state.selected]) {
 
 function closeMenu() { $("contextMenu").hidden = true; }
 
-function openMenu(event, card, folder) {
+function menuButton(text, action, className) {
+  return button(text, task(async () => { closeMenu(); await action(); }), { role: "menuitem", class: className });
+}
+
+function showContextMenu(event, items) {
   const menu = $("contextMenu");
+  menu.replaceChildren(...items);
+  menu.hidden = false;
+  const x = event.clientX ?? event.target.getBoundingClientRect().left;
+  const y = event.clientY ?? event.target.getBoundingClientRect().bottom;
+  menu.style.left = Math.max(8, Math.min(x, innerWidth - menu.offsetWidth - 8)) + "px";
+  menu.style.top = Math.max(8, Math.min(y, innerHeight - menu.offsetHeight - 8)) + "px";
+  if (event.type === "keydown") menu.querySelector("button")?.focus();
+}
+
+function openFolderMenu(event) {
+  event.preventDefault();
+  const folderId = event.target.closest("[data-folder]")?.dataset.folder;
+  const folder = state.folders.find((entry) => entry.id === folderId);
+  const items = [menuButton("新建文件夹", createFolder)];
+  if (folder) items.push(menuButton("重命名文件夹", () => renameFolder(folder)));
+  showContextMenu(event, items);
+}
+
+function openCanvasMenu(event, card) {
   const asset = card?.asset;
   const atlas = card?.atlas;
   const items = [];
-  const add = (text, fn, cls) => items.push(button(text, task(async () => { closeMenu(); await fn(); }),
-    { role: "menuitem", class: cls }));
+  const add = (text, action, className) => items.push(menuButton(text, action, className));
   if (asset) {
     add("查看全部版本（" + (asset.versionCount || 1) + "）", () => viewMaterial(asset.id));
     items.push(link(asset.width ? "下载这个图片" : "下载原文件", originalURL(asset), { role: "menuitem" }));
@@ -415,7 +440,6 @@ function openMenu(event, card, folder) {
     add("放置原文件", () => showPlacement(atlas.id));
   } else {
     add("新建文件夹", () => createFolder());
-    if (folder) add("重命名文件夹", () => renameFolder(folder));
     add("导入素材", () => $("file-picker").click());
     if (state.selected.size) add("归类所选素材", () => createAtlas());
     add("查看全部素材", () => navigate(route(state.folder, { board: true })));
@@ -433,13 +457,7 @@ function openMenu(event, card, folder) {
     }, "搜索"));
     add("适应画布", () => { state.camera = { x: 0, y: 0, scale: 0.75 }; draw(); });
   }
-  menu.replaceChildren(...items);
-  menu.hidden = false;
-  const x = event.clientX ?? event.target.getBoundingClientRect().left;
-  const y = event.clientY ?? event.target.getBoundingClientRect().bottom;
-  menu.style.left = Math.max(8, Math.min(x, innerWidth - menu.offsetWidth - 8)) + "px";
-  menu.style.top = Math.max(8, Math.min(y, innerHeight - menu.offsetHeight - 8)) + "px";
-  if (event.type === "keydown") menu.querySelector("button")?.focus();
+  showContextMenu(event, items);
 }
 
 async function uploadFiles(files, versionOf = null) {
@@ -473,9 +491,15 @@ $("file-picker").addEventListener("change", task(async (event) => {
   await uploadFiles(files);
 }));
 const workspace = $("workspaceStage");
+const canvas = $("workspaceCanvas");
 workspace.addEventListener("dragover", (event) => {
   if (!event.dataTransfer.types.includes("Files")) return;
   event.preventDefault();
+  if (canvas.hidden) {
+    delete workspace.dataset.dropping;
+    event.dataTransfer.dropEffect = "none";
+    return;
+  }
   workspace.dataset.dropping = "true";
   event.dataTransfer.dropEffect = "copy";
 });
@@ -486,18 +510,17 @@ workspace.addEventListener("drop", task(async (event) => {
   if (!event.dataTransfer.files.length) return;
   event.preventDefault();
   delete workspace.dataset.dropping;
-  await uploadFiles(Array.from(event.dataTransfer.files));
+  if (!canvas.hidden) await uploadFiles(Array.from(event.dataTransfer.files));
 }));
 document.addEventListener("paste", task(async (event) => {
-  if ($("dialog").open || $("imageDialog").open || !event.clipboardData.files.length) return;
+  if (canvas.hidden || $("dialog").open || $("imageDialog").open || !event.clipboardData.files.length) return;
   event.preventDefault();
   await uploadFiles(Array.from(event.clipboardData.files));
 }));
-document.addEventListener("contextmenu", (event) => {
-  if (!event.target.closest(".ui-shell") || event.target.closest(".workspace-header")) return;
-  event.preventDefault();
-  const folderId = event.target.closest("[data-folder]")?.dataset.folder;
-  openMenu(event, null, state.folders.find((folder) => folder.id === folderId));
+const folderGrid = $("folderGrid");
+folderGrid.addEventListener("contextmenu", openFolderMenu);
+folderGrid.addEventListener("keydown", (event) => {
+  if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) openFolderMenu(event);
 });
 document.addEventListener("pointerdown", (event) => {
   if (!event.target.closest("#contextMenu") && event.button !== 2) closeMenu();

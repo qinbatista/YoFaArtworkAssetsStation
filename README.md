@@ -27,7 +27,7 @@ Open [the local material library](http://127.0.0.1:9011/ui). Use `serve --port 9
 ## Manage artwork
 
 - Right-click the collection background and choose **新建文件夹**. Right-click a folder card to rename it.
-- Use the picker, drag and drop, or paste from the clipboard to add files. The library keeps original bytes and filenames, including files without a preview.
+- Open a folder to import into its canvas. Choose **导入素材** from the canvas menu, drag and drop, or paste from the clipboard. The library keeps original bytes and filenames, including files without a preview.
 - Click a card to view the original and its versions. Right-click for **素材属性 / 添加版本** to rename, move, or add a retained version. Use **标记为 UI 图集** on a UI source image.
 - Drag one card onto another to group them. For a larger group, Ctrl-click or Command-click cards in the same folder and use **归类所选素材**. A group of explicitly UI-marked images becomes a UI atlas. All other groups become material atlases. Each atlas keeps the selected versions and member order.
 - Drag a card to an empty part of the canvas or use the arrow keys while the card is focused. Drag the background to pan and scroll to zoom. To copy exact originals into a physical folder, choose **放置文件** and enter a path under `Library/placed/`.

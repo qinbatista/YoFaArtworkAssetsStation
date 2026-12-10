@@ -17,4 +17,6 @@ Run focused checks using the launch interpreter. Set `STATION_TEST_ROOT` to an e
 
 Use the supported Simplified Chinese UI at desktop and narrow widths. Open the collection directly and exercise opening a folder, returning to the collection, and real file intake. Compare the folder cards, canvas, and preview with the matching original source view. Keep fixtures, browser captures, dependency test caches and receipts in the test run. Leave the user's local library outside verification writes.
 
+Verify that the collection background context menu offers only folder creation. Check the folder canvas context menu and a retained material or atlas card for the appropriate intake, grouping, and split controls.
+
 Include a fresh atlas detail with no split history and the alignment dialog when its optional guidance section is absent.
