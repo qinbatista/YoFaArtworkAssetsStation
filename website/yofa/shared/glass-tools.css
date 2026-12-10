@@ -1,0 +1,770 @@
+/* Tool and gallery presentation. Source media, canvases, statuses and layout stay with each module. */
+
+/* Business actions and filters keep their own row beside the shared page heading. */
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .page-tools .btn {
+  flex: none;
+  height: var(--yofa-control-height, 36px);
+  min-height: var(--yofa-control-height, 36px);
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+html[data-yofa-theme="aurora"] .page-tools-note {
+  flex: 1;
+  color: var(--glass-muted);
+  font-size: 12px;
+}
+
+html[data-yofa-theme="aurora"] .gallery-filter {
+  padding-inline: 12px;
+}
+
+html[data-yofa-theme="aurora"] .gallery-filter .search {
+  flex: 0 1 420px;
+  min-width: 0;
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .wrap > header > div:first-child,
+html[data-yofa-theme="aurora"] .page-head > .page-title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+
+html[data-yofa-theme="aurora"] .page-head #count {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 900px) {
+  html[data-yofa-theme="aurora"] .page-tools-note { display: none; }
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/reference-tech"], [data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"], [data-yofa-page^="/scene-gallery"], [data-yofa-page^="/vfx"], [data-yofa-page^="/shader"], [data-yofa-page^="/inventory"], [data-yofa-page^="/damage"], [data-yofa-page^="/item-drop"], [data-yofa-page^="/physics"], [data-yofa-page^="/game-library"], [data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) {
+  --tool-info: var(--glass-info);
+  --tool-success: var(--glass-success);
+  --tool-warning: var(--glass-warning);
+  --tool-error: var(--glass-danger);
+  --tool-teal: #8bd6cc;
+  --tool-fire: #f49a7d;
+  --tool-purple: var(--glass-purple);
+  --tool-lime: #a4d382;
+  --tool-pink: #dea0c9;
+  --tool-emission: #dba2e5;
+  --accent: var(--tool-info);
+  --teal: var(--tool-teal);
+  --green: var(--tool-success);
+  --ok: var(--tool-success);
+  --warn: var(--tool-warning);
+}
+
+html[data-yofa-theme="aurora"][data-theme="light"] {
+  --tool-teal: #1c756c;
+  --tool-fire: #ba482a;
+  --tool-lime: #397d24;
+  --tool-pink: #963e80;
+  --tool-emission: #8d3e91;
+}
+
+/* Galleries and their source-detail pages share a glass frame; media keeps its original stage. */
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/reference-tech"], [data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"], [data-yofa-page^="/scene-gallery"], [data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.app-header, .page-head, .reference-header, body > header):not([data-page-header]) {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/reference-tech"], [data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"], [data-yofa-page^="/scene-gallery"], [data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.reference-card, .resource-card, .project-card, .scene-group, .recording, .extraction, .group, .card, .pack-card, .gallery-section-head, .extraction-block, .not-extracted, [data-item]) {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"]) .module-nav {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"], [data-yofa-page^="/scene-gallery"]) :is(.group-body, .source-recording-block, .extraction-stack, .pack-overlay-head, .extraction-heading) {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/reference-tech"], [data-yofa-page^="/resources"], [data-yofa-page^="/scene-gallery"], [data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.project-copy:hover, .resource-card:hover, .reference-actions button:hover, .context-action:hover:not(:disabled), .file-info:hover, .file-info:focus) {
+  background: rgba(122, 177, 236, .14);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/reference-tech"], [data-yofa-page^="/resources"], [data-yofa-page^="/scene-gallery"], [data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.context-menu, .video-preview, .video-detail-dialog, .pack-overlay-panel, #file-tooltip, .copy-status) {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"], [data-yofa-page^="/scene-gallery"]) .pack-overlay-backdrop,
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"], [data-yofa-page^="/scene-gallery"]) :is(.video-preview, .video-detail-dialog)::backdrop {
+  background: var(--glass-backdrop);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/reference-tech"] .reference-drop-hint {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/reference-tech"] .reference-actions button {
+  background: color-mix(in srgb, var(--tool-teal) 14%, var(--glass-surface));
+  color: var(--glass-text);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/resources"] .module-nav a[aria-current="page"] {
+  background: rgba(112, 168, 223, .18);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) .game-option {
+  background: rgba(115, 159, 204, .14);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) .game-option:hover:not(:disabled) {
+  background: rgba(115, 179, 232, .25);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/resources"], [data-yofa-page^="/vfx"], [data-yofa-page^="/shader"], [data-yofa-page^="/scene-gallery"]) :is(.no-preview, .project-video, .pack-video.missing, .group-video.missing) {
+  background: var(--glass-surface-soft);
+}
+
+/* System examples keep video timing, semantic selections and their compact sticky rows. */
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/inventory"], [data-yofa-page^="/damage"], [data-yofa-page^="/item-drop"], [data-yofa-page^="/physics"]) :is(body > header, .family-tabs, .filters, .chapters-head, .timeline-head):not([data-page-header]) {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/inventory"], [data-yofa-page^="/damage"], [data-yofa-page^="/item-drop"], [data-yofa-page^="/physics"]) :is(.system-card, .chapters, .timeline, .card, .code, .lab-stage) {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/inventory"] .primary {
+  background: rgba(69, 159, 144, .32);
+  color: var(--glass-text);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/physics"] .family-tab {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/physics"] .media-placeholder {
+  background: rgba(109, 160, 222, .08);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/physics"] .card .flag {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/inventory"] :is(.chapter:hover, .video-choices button) {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/inventory"] .chapter[aria-current="true"] {
+  background: rgba(81, 194, 162, .2);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/physics"] .family-tab.legacy[aria-selected="true"] {
+  background: rgba(232, 192, 125, .14);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/physics"] .family-tab.core[aria-selected="true"] {
+  background: rgba(143, 208, 242, .15);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/damage"], [data-yofa-page^="/item-drop"]) :is(.case-time, .step-time, .pipeline span, .derived-chip, .attr) {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] .fire-btn {
+  background: rgba(80, 167, 241, .36);
+  color: var(--glass-text);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px rgba(152, 216, 255, .45);
+}
+
+/* Publishing surfaces are independent of saved calculator scenarios and business revisions. */
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] :is(.panel, .tile, .card, .flow-card) {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .flow-step {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] :is(.z-card, .m-dialog, #tt, #toast) {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] :is(.z-back, .m-back) {
+  background: var(--glass-backdrop);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] :is(.flow-field input, .flow-field textarea, #mat-desc, #mat-cmd, .num, input[type="date"]) {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .btn {
+  background: var(--glass-surface-soft);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] :is(.btn-primary, .flow-edit-actions button:first-child) {
+  background: rgba(63, 133, 222, .35);
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] :is(#line-chart, #share-chart, #bk-chart) > svg[viewBox] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Game-library ownership and activity states remain visible through the new chrome. */
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] {
+  --ink: var(--glass-text);
+  --ink-soft: var(--glass-muted);
+  --ink-muted: var(--glass-muted);
+  --stroke: var(--glass-border);
+  --raise: var(--glass-surface-soft);
+  --emerald: var(--tool-success);
+  --linked: var(--tool-info);
+  --amber: var(--tool-warning);
+  --coral: var(--tool-error);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .backdrop {
+  background: transparent;
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] :is(.topbar, .context-menu, .toast, #link-dialog):not([data-page-header]) {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] :is(.panel, .project-folder, .entry-card, .search, .segmented) {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] :is(.project-folder:hover, .entry-row:hover, .menu-item:hover, .button:hover:not(:disabled)) {
+  background: rgba(131, 182, 239, .13);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .toast.error {
+  background: var(--glass-surface-strong);
+  color: var(--tool-error);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .lightbox,
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] #link-dialog::backdrop {
+  background: var(--glass-backdrop);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .button.primary {
+  background: rgba(74, 184, 169, .3);
+  color: var(--glass-text);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] :is(.card-thumb, #link-form input) {
+  background: var(--glass-surface-soft);
+}
+
+/* Map Checker: style website chrome only; original rendered maps and Unity stage remain intact. */
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) {
+  --background: transparent;
+  --panel-soft: var(--glass-surface-soft);
+  --control: var(--glass-surface-soft);
+  --rule: var(--glass-border);
+  --bright: var(--glass-text);
+  --error: var(--tool-error);
+  --line-bright: color-mix(in srgb, var(--tool-info) 36%, var(--glass-border));
+  --accent-strong: var(--tool-emission);
+  --normal: var(--tool-info);
+  --mask: var(--tool-success);
+  --emission: var(--tool-emission);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) :is(.app-header, .page-header, .map-tabs, .load-overlay):not([data-page-header]) {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) :is(.panel, .library-toolbar, .generation-panel, .asset-card, .map-tile, .map-workspace, .history-card, .segmented) {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .map-inspector {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) :is(dialog, .history-menu, #emission-shape-list, .base-drop-hint, .map-media-actions .icon-button) {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) dialog::backdrop {
+  background: var(--glass-backdrop);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) :is(.map-tab.selected, .history-card.selected, .segmented button.selected, .tabs button.active) {
+  background: rgba(137, 174, 221, .2);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) :is(.hdr-version, #emission-shape-picker, textarea, select, .missing-map) {
+  background: var(--glass-surface-soft);
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .hdr-version.selected {
+  background: rgba(183, 145, 218, .21);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) :is(.button, .close-button, .generation-controls button) {
+  background: var(--glass-surface-soft);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .button.primary {
+  background: rgba(159, 183, 228, .24);
+  color: var(--glass-text);
+}
+
+/* Embedded search fields use their parent's glass rather than a second box inside it. */
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .search input,
+html[data-yofa-theme="aurora"][data-yofa-page^="/map-generation"] .search-field input {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) :is(.scene-map-warning, .history-source, .notices) {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Legacy page text follows the theme palette of its owning frame. */
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"]) :is(button, .module-nav a, .description, .card-meta, .state, .empty h2, .issues) {
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"]) :is(button, .issues) {
+  background: var(--glass-surface);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"]) :is(button:hover:not(:disabled), .module-nav a:hover, .module-nav a[aria-current="page"]) {
+  background: var(--raised);
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/reference-tech"] .reference-status[data-state="error"],
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"]) .status.error {
+  color: var(--tool-error);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"]) .status.success {
+  color: var(--tool-success);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.vfx-id, .game-folder, .origin b, .project-audit, .project-audit li, .project-audit code, .project-path, .project-no-collection, .audit-instances, .context-action:disabled, .game-option:disabled, .badge.parked, .chip.muted) {
+  color: var(--glass-muted);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.used-game-icon, .game-option:disabled, .video-wrap.no-video) {
+  background: var(--glass-surface-soft);
+  color: var(--glass-muted);
+  border-color: var(--glass-border);
+  box-shadow: none;
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.vfx-id:hover, .game-folder:hover, .group-cat, .badge:not(.parked), .chip:not(.muted), .pack-preview-note, .pack-meta.formal-library-meta, .gallery-section-head.formal-library h2, .source-extraction-head a, .source-extraction-empty a, .audit-state, .project-audit summary, .audit-videos a, .actions button.busy, #vfx-sync-pill[data-state="syncing"]) {
+  color: var(--tool-info);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.section-head.own, .origin.own, .game-option.added, .source-heading, .badge.owned, .badge.source-video, .extraction-state.extracted, .extraction-state.state-videos, .pack-meta.source-video-meta, .pack-preview-note.source-video-note, .pack-overlay-extraction-link, .pack-overlay-body .card.source-video-archive .origin, .sync-synced .sync-badge, .project-accepted .badge.project-status, #vfx-sync-pill[data-state="idle"]) {
+  color: var(--tool-success);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.sync-submit, .sync-submit-all, .pack-video.withheld strong, .project-video strong, .project-no-collection > span:first-child, .withheld-note, .recovered-note, .historical-note, .badge.recovered, .extraction-state.not-extracted, .warn-chip, .gallery-section-head.recovered h2, .pack-meta.recovered-meta, .sync-local .sync-badge, .project-partial .badge.project-status, .audit-pending, .audit-guid-but-hash-mismatch, .audit-hash-but-guid-mismatch, .pack-meta .warn, .incomplete-badge) {
+  color: var(--tool-warning);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.sync-remote .sync-badge, .audit-missing-pi-record, .card-note.error, .game-menu-error, #vfx-sync-pill[data-state="failed"]) {
+  color: var(--tool-error);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.pack-video.withheld, .project-video, .pack-overlay-body .card .missing) {
+  background: var(--glass-surface-soft);
+  color: var(--glass-muted);
+}
+
+/* A full-screen tool overlay must cover the shared return control as well as its page. */
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) .pack-overlay,
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] :is(#zoom, #modal) {
+  z-index: 2000;
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) .pack-overlay-head {
+  flex-wrap: nowrap;
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.pack-overlay-title, .pack-overlay-head > div) {
+  min-width: 0;
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) .pack-overlay-close {
+  flex: none;
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) .pack-overlay-title b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/physics"] {
+  --legacy: var(--tool-warning);
+  --core: var(--tool-info);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/physics"] .code,
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/damage"], [data-yofa-page^="/item-drop"]) :is(.card p, .damage-values dd, .formula, .notes ul, code) {
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/physics"] :is(.card .flag.blank, .card .flag.missing, .card .flag.broken, .card .flag.motion-failed, .detail-actions .note.bad),
+html[data-yofa-theme="aurora"][data-yofa-page^="/inventory"] .error,
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] :is(td.down, .vs-mul.down) {
+  color: var(--tool-error);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/inventory"] .error {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] :is(td.up, .up-note, .vs-mul.up) {
+  color: var(--tool-success);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] .element.wind { --el: var(--tool-success); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] .element.water { --el: var(--tool-info); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] .element.fire { --el: var(--tool-fire); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] .element.light { --el: var(--tool-warning); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] .element.dark { --el: var(--tool-purple); }
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] .hit { color: var(--tool-info); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] :is(.hit.crit, .hit i) { color: var(--tool-warning); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] .hit i.k { color: var(--tool-success); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] .hit.crit i { color: var(--tool-error); }
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/item-drop"] {
+  --accent: var(--tool-warning);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/item-drop"] .status-row span,
+html[data-yofa-theme="aurora"][data-yofa-page^="/damage"] .derived-chip.crit b {
+  color: var(--tool-warning);
+}
+
+/* VFX and Shader routes also mount the scene-gallery template. */
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/scene-gallery"], [data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.recording p, .project-card .file-info, #file-tooltip code, .loading-status) {
+  color: var(--glass-muted);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/scene-gallery"], [data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) .file-info {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/scene-gallery"], [data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) :is(.recording h3, [data-completion="recorded"] .completion-label) {
+  color: var(--tool-success);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/scene-gallery"], [data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) [data-completion="extracted"] .completion-label {
+  color: var(--tool-warning);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .cat-folder { color: var(--tool-warning); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .cat-design { color: var(--tool-lime); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .cat-image { color: var(--tool-pink); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .cat-video { color: var(--tool-purple); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .cat-audio { color: var(--tool-success); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .cat-document { color: var(--tool-info); }
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .cat-archive { color: var(--tool-error); }
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] :is([data-resource-state="downloading"], [data-resource-state="checking"]) {
+  --resource-color: var(--tool-success);
+}
+
+html[data-yofa-theme="aurora"][data-yofa-page^="/game-library"] .segmented button.active {
+  color: var(--tool-teal);
+}
+
+/* Map-specific accents describe the selected map without changing rendered map colors. */
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .map-workspace {
+  --inspector-bg: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .map-workspace[data-map="normal"] {
+  --inspector-accent: var(--tool-info);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .map-workspace[data-map="mask"] {
+  --inspector-accent: var(--tool-success);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .map-workspace[data-map="emission"] {
+  --inspector-accent: var(--tool-emission);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) :is(.base-title, .tab-label, .slider-label, .slider-field output, .slider-field input[type="number"], .check-field, .control-details summary, .zoom-field, .zoom-field output, .hdr-feedback, .context-heading h3, .section-heading h3, .button.ghost, .text-button, .map-media-actions .icon-button, .map-dialog-label > span, dialog ol, .load-overlay) {
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) :is(.context-note, .shape-number, .tab-source, dialog > p, .scene-map-warning, .load-overlay > span) {
+  color: var(--glass-muted);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) :is(.history-card.selected .history-select span, .history-source) {
+  color: var(--tool-success);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) :is(.search-field, .header-maps span, .map-badge, .asset-card:hover, .close-button:hover, .generation-controls button:hover:not(:disabled)) {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .notices {
+  color: var(--tool-warning);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .map-tab.selected {
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .map-tabs {
+  box-shadow: none;
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .map-workspace::after {
+  box-shadow: inset 0 0 0 1px var(--glass-border);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) .map-surface.drop-active::after {
+  background: var(--glass-surface-strong);
+}
+
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/map-generation"], [data-yofa-page^="/map-checker"]) #emission-shape-list button[aria-selected="true"] {
+  color: var(--tool-emission);
+}
+
+@media (max-width: 720px) {
+  html[data-yofa-theme="aurora"]:is([data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"]) .module-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  html[data-yofa-theme="aurora"]:is([data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"]) .module-nav a {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) .pack-overlay-head {
+    gap: 6px;
+    padding: 9px 10px;
+  }
+
+  html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx"], [data-yofa-page^="/shader"]) .pack-overlay-filter {
+    flex: 0 1 110px;
+    min-width: 72px;
+    width: 110px;
+    padding-inline: 6px;
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/vfx"] .pack-overlay-extraction-link {
+    padding-inline: 6px;
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/vfx"] .pack-overlay.source-video-detail .pack-overlay-body {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .z-head b {
+    min-width: 0;
+    max-width: 30%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .z-stat {
+    min-width: 0;
+    max-width: 36%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 620px) {
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .m-games {
+    grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .m-game img {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    overflow: hidden;
+  }
+
+}
+
+@media (max-width: 479px) {
+  /* Names own the first row; aligned calculation values use the second row. */
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] #member-list > .mem {
+    grid-template-columns: 10px minmax(0, 1fr) auto auto auto;
+    gap: 4px 6px;
+    padding-block: 8px;
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .mem-dot {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .mem-info {
+    grid-column: 2 / 5;
+    grid-row: 1;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .mem-name {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .mem-x {
+    grid-column: 5;
+    grid-row: 1;
+    width: 24px;
+    height: 28px;
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] :is(.mem-w, .mem-days, .mem-share, .mem-amt) {
+    grid-row: 2;
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .mem-w {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .mem-days { grid-column: 3; }
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .mem-share { grid-column: 4; }
+  html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .mem-amt { grid-column: 5; }
+}
+
+html[data-yofa-theme="aurora"] .map-checker-integration { color: var(--glass-muted); }
+html[data-yofa-theme="aurora"] .publishing-status[data-state="synced"] { color: var(--glass-success); }
+
+/* Preview headers reserve their own row above media and detail metadata. */
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx-workshop"], [data-yofa-page^="/shader-workshop"]) .video-preview { padding-top:12px; }
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx-workshop"], [data-yofa-page^="/shader-workshop"]) .preview-head { margin-bottom:8px; }
+html[data-yofa-theme="aurora"]:is([data-yofa-page^="/vfx-workshop"], [data-yofa-page^="/shader-workshop"]) .preview-head .preview-close { position:static; }
+html[data-yofa-theme="aurora"][data-yofa-page^="/map-generation"] .dialog-context { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; min-width:0; padding:10px 12px 0; }
+html[data-yofa-theme="aurora"][data-yofa-page^="/map-generation"] .dialog-context :is(.eyebrow, .dialog-meta) { margin:0; overflow-wrap:anywhere; }
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .z-head[data-page-header] [data-page-title] { max-width:none; }
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .z-context { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 12px; min-width:0; padding:4px 12px 8px; }
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .z-context .z-role { flex:1 1 auto; overflow:visible; white-space:normal; overflow-wrap:anywhere; }
+html[data-yofa-theme="aurora"][data-yofa-page^="/publishing"] .z-context .z-stat { margin-left:auto; max-width:none; overflow:visible; white-space:normal; overflow-wrap:anywhere; }
+
+/* Compact asset previews share one size baseline across catalogue modules. */
+html:is([data-yofa-page="/vfx"], [data-yofa-page="/vfx/"], [data-yofa-page="/shader"], [data-yofa-page="/shader/"], [data-yofa-page^="/scene-gallery"]) .page-head .page-tools {
+  overflow: visible;
+}
+
+html:is([data-yofa-page="/vfx"], [data-yofa-page="/vfx/"], [data-yofa-page="/shader"], [data-yofa-page="/shader/"], [data-yofa-page^="/scene-gallery"]) :is(.project-grid, .recording-list, .effect-list),
+html[data-yofa-page^="/reference-tech"] .reference-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 230px));
+  gap: 12px;
+  justify-content: start;
+}
+
+html[data-yofa-page^="/physics"] #grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 190px));
+}
+
+html[data-yofa-page^="/physics"] .detail video:not(:fullscreen),
+html:is([data-yofa-page^="/resources"], [data-yofa-page^="/resource-gallery"]) .media-grid video:not(:fullscreen) {
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+html:is([data-yofa-page^="/item-drop"], [data-yofa-page^="/damage"], [data-yofa-page^="/inventory"]) .stage {
+  width: 100%;
+  max-width: 820px;
+  justify-self: center;
+  margin-inline: auto;
+}
+
+html[data-yofa-page^="/inventory"] .player video:not(:fullscreen) {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(46vh, 360px);
+}
+
+html[data-yofa-page^="/inventory"] .player.portrait video:not(:fullscreen) {
+  height: min(46vh, 360px);
+}

@@ -41,6 +41,7 @@ CREATE TABLE IF NOT EXISTS versions (
     filename TEXT NOT NULL, sha256 TEXT NOT NULL, size INTEGER NOT NULL,
     width INTEGER, height INTEGER, created TEXT NOT NULL
 );
+CREATE INDEX IF NOT EXISTS versions_by_material ON versions(material);
 CREATE TABLE IF NOT EXISTS atlases (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, folder TEXT NOT NULL REFERENCES folders(id),
     kind TEXT NOT NULL CHECK(kind IN ('resource', 'ui'))
@@ -164,11 +165,35 @@ class Library:
             database.execute("INSERT INTO folders VALUES (?, ?, ?)", (folder_id, title(name), parent))
         return folder_id
 
+    def rename_folder(self, folder_id, name):
+        identifier(folder_id)
+        with self.connect(write=True) as database:
+            self.folder(database, folder_id)
+            database.execute("UPDATE folders SET name = ? WHERE id = ?", (title(name), folder_id))
+
+    def ensure_workspace(self, slug, name):
+        folder_id = f"workspace-{slug}"
+        with self.connect(write=True) as database:
+            if database.execute("SELECT 1 FROM folders WHERE id = ?", (folder_id,)).fetchone():
+                return folder_id
+            candidate = name
+            number = 1
+            while database.execute(
+                "SELECT 1 FROM folders WHERE parent = ? AND name = ? COLLATE NOCASE",
+                (ROOT_FOLDER, candidate),
+            ).fetchone():
+                number += 1
+                candidate = f"{name} ({number})"
+            database.execute("INSERT INTO folders VALUES (?, ?, ?)", (folder_id, candidate, ROOT_FOLDER))
+        return folder_id
+
     @staticmethod
     def version(database, material_id, version_id=None):
         row = database.execute(
             """SELECT m.id, m.name, m.folder, m.ui, m.x, m.y, m.current,
-                      v.id AS version, v.filename, v.sha256, v.size, v.width, v.height, v.created
+                      v.id AS version, v.filename, v.sha256, v.size, v.width, v.height, v.created,
+                      (SELECT count(*) FROM versions w WHERE w.material = m.id AND w.rowid <= v.rowid) AS versionNumber,
+                      (SELECT count(*) FROM versions w WHERE w.material = m.id) AS versionCount
                FROM materials AS m JOIN versions AS v ON v.material = m.id
                WHERE m.id = ? AND v.id = coalesce(?, m.current)""",
             (material_id, version_id),

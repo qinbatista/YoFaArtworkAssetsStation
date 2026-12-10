@@ -1,64 +1,69 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-parent-navigation>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YoFaArtworkAssetsStation · 素材站</title>
+  <title>游戏素材 · YoFaArtworkAssetsStation</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+  <link rel="stylesheet" href="/ui/detail.css">
+  <link rel="stylesheet" href="/ui/materials.css">
+  <link rel="stylesheet" href="/library-home/navigation.css">
+  <link rel="stylesheet" href="/library-home/global-sync.css">
+  <link id="yofa-glass-theme" rel="stylesheet" href="/shared/glass.css">
   <link rel="stylesheet" href="/station.css">
-  <script src="/station.js" defer></script>
+  <script src="/shared/glass-theme.js" defer></script>
+  <script src="/station.js" type="module"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="YoFaArtworkAssetsStation 首页">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="brand-name">YoFa <strong>Artwork Station</strong></span>
-    </a>
-    <button id="alignment" class="status-button" type="button">本地规则</button>
-  </header>
-  <div class="shell">
-    <aside class="sidebar" aria-label="素材库导航">
-      <nav class="views" aria-label="工作区">
-        <button type="button" data-view="materials" aria-current="page"><span aria-hidden="true">▦</span>素材库</button>
-        <button type="button" data-view="resource"><span aria-hidden="true">▤</span>素材图集</button>
-        <button type="button" data-view="ui"><span aria-hidden="true">◫</span>UI 图集</button>
-        <button type="button" data-view="canvas"><span aria-hidden="true">⌗</span>摆放画布</button>
+  <main class="ui-shell">
+    <header class="workspace-header" data-page-header data-page-toolbar data-page-bar data-parent-navigation-inline data-parent-navigation-overlay="false" aria-label="素材操作">
+      <h1 id="materialsPageTitle" class="workspace-page-title" data-page-title data-toolbar-identity>素材</h1>
+      <button id="materialFolderId" class="material-folder-id" data-toolbar-identity type="button" hidden></button>
+      <nav id="yofa-parent-navigation" aria-label="页面导航">
+        <button id="yofa-global-sync" type="button" data-indicator="pending" aria-haspopup="dialog" aria-expanded="false" aria-controls="yofa-global-sync-panel">
+          <span class="global-sync-indicator-dot" aria-hidden="true"></span><span>同步</span>
+        </button>
+        <a id="parent-link" href="/ui" aria-label="返回上一级" title="返回上一级">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 6-6 6 6 6M5 12h14"/></svg>
+        </a>
       </nav>
-      <div class="folder-heading">
-        <h2>文件夹</h2>
-        <button id="new-folder" class="icon-button" type="button" title="新建文件夹" aria-label="新建文件夹">+</button>
-      </div>
-      <nav id="folders" class="folders" aria-label="文件夹"></nav>
-      <a class="guide-link" href="/guide/assets-management" target="_blank" rel="noopener">素材管理 Skill ↗</a>
-    </aside>
-    <main id="workspace">
-      <div class="workspace-heading">
-        <div class="heading-text">
-          <nav id="breadcrumbs" class="breadcrumbs" aria-label="当前位置"></nav>
-          <h1 id="view-title">素材库</h1>
-        </div>
-        <button id="upload" type="button" class="primary"><span aria-hidden="true">＋</span> 导入素材</button>
-        <input id="file-picker" type="file" multiple hidden>
-      </div>
-      <div class="toolbar">
-        <label class="search">
-          <span aria-hidden="true">⌕</span>
-          <input id="search" type="search" placeholder="搜索素材或图集" aria-label="搜索素材或图集">
-        </label>
-        <div class="toolbar-actions">
-          <span id="total" class="count"></span>
-          <button id="create-atlas" type="button" disabled>组建图集</button>
-        </div>
-      </div>
-      <div id="notice" class="notice" role="status" aria-live="polite"></div>
-      <section id="content" aria-label="当前工作区" aria-busy="true"></section>
-    </main>
-  </div>
-  <dialog id="dialog" aria-labelledby="dialog-title">
-    <div class="dialog-head">
-      <h2 id="dialog-title"></h2>
-      <button id="close-dialog" type="button" class="icon-button" aria-label="关闭">×</button>
+    </header>
+    <p id="notice" class="page-status" role="status" aria-live="polite" hidden></p>
+    <section id="gameGrid" class="game-grid" aria-label="游戏项目" hidden></section>
+    <div id="workspaceStage" class="workspace-stage" hidden>
+      <section id="folderGrid" class="material-folder-grid" aria-label="素材文件夹" tabindex="0" hidden></section>
+      <div id="workspaceCanvas" class="workspace-canvas" aria-label="素材工作区" hidden></div>
+      <section id="emptyState" class="empty-state local-empty" hidden>
+        <h2 id="emptyTitle">暂无素材</h2><p id="emptyMessage">拖放素材到这里</p>
+        <div id="emptyActions" class="actions"></div>
+      </section>
     </div>
-    <div id="dialog-notice" class="notice dialog-notice" role="status"></div>
+    <input id="file-picker" type="file" multiple hidden>
+  </main>
+  <section id="yofa-global-sync-panel" role="dialog" aria-label="本地同步" tabindex="-1" hidden>
+    <p id="sync-message" class="global-sync-message" role="status"></p>
+    <p id="sync-details" class="global-sync-message"></p>
+    <a class="quiet-button" href="/guide/assets-management" target="_blank" rel="noopener">素材管理 Skill ↗</a>
+  </section>
+  <div id="contextMenu" class="context-menu" role="menu" hidden></div>
+  <dialog id="imageDialog" class="image-dialog" aria-labelledby="imageTitle">
+    <header class="image-header" data-page-header>
+      <span id="imagePhotoshop" class="photoshop-mark" role="img" aria-label="Photoshop" hidden>Ps</span>
+      <div class="image-header-info"><h2 id="imageTitle" data-page-title></h2><span id="imageMeta"></span></div>
+      <button id="materialId" class="material-id" type="button"></button>
+      <a id="downloadLayout" class="quiet-button" download>下载原文件</a>
+      <button id="closeImage" data-page-close class="icon-button" type="button" aria-label="关闭大图">×</button>
+    </header>
+    <div class="image-body"><div class="image-stage"><img id="previewImage" alt=""><div id="filePreview" hidden></div></div></div>
+    <nav id="imageVersions" class="image-versions" aria-label="图片版本" hidden></nav>
+    <p id="imageNotice" class="dialog-copy-status" role="status" hidden></p>
+  </dialog>
+  <dialog id="dialog" class="material-folder-dialog" aria-labelledby="dialog-title">
+    <header class="dialog-head" data-page-header>
+      <h2 id="dialog-title" data-page-title></h2>
+      <button id="close-dialog" type="button" class="icon-button" aria-label="关闭">×</button>
+    </header>
+    <p id="dialog-notice" class="material-folder-error" role="status"></p>
     <div id="dialog-body" class="dialog-body"></div>
   </dialog>
 </body>

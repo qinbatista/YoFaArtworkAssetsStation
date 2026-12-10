@@ -1,0 +1,68 @@
+/* Shared information-bar dimensions also inherit into the planning shadow root. */
+:root { --yofa-info-height: 48px; --yofa-control-height: 36px; --yofa-info-padding: 6px; --yofa-info-gap: 8px; --yofa-parent-space: 52px; --yofa-toolbar-height: 40px; --yofa-toolbar-padding: 2px; }
+/* One shared parent control; module-owned links still supply contextual targets. */
+html[data-parent-navigation] #yofa-site-navigation,
+html[data-parent-navigation] .canvas-home,
+html[data-parent-navigation] .home-link,
+html[data-parent-navigation] .artwork-back,
+html[data-parent-navigation] .support-nav,
+html[data-parent-navigation] .skill-directory-head > a,
+html[data-parent-navigation] .page-head > a,
+html[data-parent-navigation] .detail-head > a.back,
+html[data-parent-navigation] #back,
+html[data-parent-navigation] #backToSeries,
+html[data-parent-navigation] #backToList,
+html[data-parent-navigation] .back-link,
+html[data-parent-navigation] #continue[href="/"],
+html[data-parent-navigation] #continue[href="/?skipCredentials=1"],
+html[data-parent-navigation] .atlas-header nav,
+html[data-parent-navigation] .atlas-return,
+html[data-parent-navigation] .atlas-library,
+html[data-parent-navigation] .source-extraction-head > a,
+html[data-parent-navigation] [data-legacy-return],
+html[data-parent-navigation] .source-extraction-empty > a { display: none !important; }
+
+#yofa-parent-navigation { position: fixed; top: max(var(--yofa-toolbar-padding), env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); z-index: 1000; display: flex; flex: none; }
+#yofa-parent-navigation > a { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex: 0 0 auto; width: var(--yofa-control-height); height: var(--yofa-control-height); min-height: var(--yofa-control-height); padding: 0; border: 1px solid #62768b; border-radius: 9px; background: #253448; color: #eef4f8; text-decoration: none; }
+#yofa-parent-navigation > a > svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+#yofa-parent-navigation > a:hover { background: #34485f; border-color: #b8cbdc; }
+#yofa-parent-navigation { gap: 6px; align-items: center; max-width: calc(100vw - 24px); }
+#yofa-parent-navigation > a:focus-visible { outline: 2px solid #8edaff; outline-offset: 3px; }
+html[data-parent-navigation] [data-parent-navigation-header] { --nav-top: var(--yofa-toolbar-padding); --nav-h: var(--yofa-control-height); box-sizing: border-box; height: auto; min-height: var(--yofa-toolbar-height); padding: var(--yofa-toolbar-padding) var(--yofa-parent-space) var(--yofa-toolbar-padding) 12px !important; gap: var(--yofa-info-gap); flex-wrap: nowrap; }
+html[data-parent-navigation] [data-parent-navigation-header] h1 { min-width: 0; margin-block: 0; font-size: 16px; line-height: 22px; font-weight: 650; }
+[data-parent-navigation-inline] > #yofa-parent-navigation { position: static; flex: 0 0 auto; margin-left: auto; }
+html[data-parent-navigation] [data-parent-navigation-inline] { padding-right: 12px !important; }
+/* Page-level chrome is a single transparent functional row. Dialogs keep their headers. */
+[data-page-toolbar]:not([hidden]) { box-sizing: border-box; display: flex; align-items: center; flex-wrap: nowrap; gap: var(--yofa-info-gap, 8px); min-width: 0; min-height: var(--yofa-toolbar-height, 40px); padding: var(--yofa-toolbar-padding, 2px) 12px; background: transparent; border: 0; box-shadow: none; }
+[data-page-toolbar] [data-toolbar-content] { display: flex; align-items: center; flex: 1 1 auto; flex-wrap: nowrap; gap: 8px; min-width: 0; max-width: 100%; margin: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+[data-page-toolbar] [data-toolbar-content] > :is(button, a, label, input, select, form) { flex-shrink: 0; }
+[data-page-toolbar] [data-toolbar-actions] { display: flex; align-items: center; flex: none; flex-wrap: nowrap; gap: 8px; margin-left: auto; }
+[data-page-toolbar] > #yofa-parent-navigation { flex: none; }
+[data-page-toolbar] > :is(input, select) { flex: 0 1 260px; min-width: 0; max-width: 100%; }
+[data-page-toolbar] > :is(label, form, .search, .toolbar) { min-width: 0; }
+[data-page-toolbar] > :is(.count, .legend) { display:none; }
+[data-page-toolbar] > #vfx-sync-pill { flex:0 1 230px; min-width:0; max-width:230px; height:var(--yofa-control-height,36px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+[data-page-toolbar][hidden], [data-page-toolbar] [hidden], [data-page-toolbar] [data-toolbar-description], [data-page-toolbar] [data-page-title]:not([data-toolbar-identity]) { display: none !important; }
+[data-page-toolbar][data-parent-navigation-overlay="true"] { display: none !important; }
+/* A transparent row has no mouse surface; only its controls receive input. */
+[data-page-toolbar], [data-page-toolbar] *,
+#yofa-parent-navigation, #yofa-parent-navigation * { pointer-events: none !important; }
+[data-page-toolbar] :is(button, a, input, select, textarea, summary, label, [role="button"], [role="menu"], [role="listbox"], dialog),
+#yofa-parent-navigation > :is(a, button) { pointer-events: auto !important; }
+/* These directories begin with clickable cards across the full row. */
+.skill-directory main[data-navigation-overlay="true"],
+.support-page[data-navigation-overlay="true"]:has(.support-directory) { padding-top: var(--yofa-toolbar-height, 40px); }
+body[data-navigation-overlay="true"]:is(.vfx-workshop, .shader-workshop) > main { padding-top: var(--yofa-toolbar-height, 40px); }
+/* Reserve space for the shared return control beside the UI canvas tools. */
+html[data-parent-navigation] .ui-canvas .canvas-controls { right: 144px; }
+html[data-parent-navigation] .ui-shell .asset-toolbar { right: 392px; }
+@media (max-width: 620px) {
+  :root { --yofa-info-gap: 6px; }
+  html[data-parent-navigation] .ui-shell .asset-toolbar { right: 12px; }
+}
+@media (max-width: 420px) {
+  html[data-parent-navigation] .ui-canvas .canvas-controls { top: 64px; right: 12px; }
+  html[data-parent-navigation] .ui-canvas .canvas-viewport { top: 116px; }
+  html[data-parent-navigation] .ui-shell .asset-toolbar { top: 116px; left: 12px; right: 12px; }
+  html[data-parent-navigation] #assetView .canvas-viewport { top: 164px; }
+}

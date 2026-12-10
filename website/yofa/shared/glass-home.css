@@ -1,0 +1,410 @@
+/* Homepage and Skill surfaces. Layout, navigation and resource states stay with
+   their module owners; only visible surfaces join the shared aurora theme. */
+html[data-yofa-theme="aurora"] :is(.library-home, .skill-directory, .skill-home, .support-page, .artwork-skill, .style-collection, .sync-access-page) {
+  --panel: var(--glass-surface);
+  --panel-strong: var(--glass-surface-strong);
+  --panel-soft: var(--glass-surface-soft);
+  --panel2: var(--glass-surface-soft);
+  --line: var(--glass-border);
+  --line-strong: var(--glass-border);
+  --text: var(--glass-text);
+  --muted: var(--glass-muted);
+  --muted-strong: var(--glass-muted);
+}
+
+/* A module title groups the entries without adding another enclosing box. */
+html[data-yofa-theme="aurora"] .library-home .module {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-yofa-theme="aurora"] .library-home .module h2 { color: var(--glass-text); }
+html[data-yofa-theme="aurora"] .library-home .module-head::after {
+  background: linear-gradient(90deg, var(--glass-border), transparent);
+}
+
+html[data-yofa-theme="aurora"] :is(
+  .library-home .game-project,
+  .library-home .product-grid > a.tile,
+  .library-home .skill-grid > a.tile,
+  .library-home .product-grid > .sync-entry,
+  .library-home .manufacturing > .skill-grid > .sync-entry
+),
+html[data-yofa-theme="aurora"] :is(
+  .skill-directory .skill-grid > a.tile,
+  .skill-home .module,
+  .skill-home a.tile,
+  .support-page .feature-card,
+  .module-card,
+  .internal-card,
+  .detail-hero,
+  .detail-boundary,
+  .style-library,
+  .flow-case,
+  .feature-card-grid > .feature-card,
+  .safety-strip > article,
+  .ownership-grid > article,
+  .builtins-hero,
+  .builtin-skill,
+  .style-collection .style-reference-section,
+  .asset-skill-guide-modules,
+  .asset-day
+) {
+  background: var(--glass-surface);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"] :is(
+  .library-home .product-grid > a.tile:hover,
+  .library-home .skill-grid > a.tile:hover,
+  .library-home .product-grid > .sync-entry:has(> a:hover),
+  .library-home .manufacturing > .skill-grid > .sync-entry:has(> a:hover),
+  .skill-directory a.tile:hover,
+  .skill-home a.tile:hover,
+  .support-page .directory-card:hover,
+  .module-card:hover,
+  .internal-card:hover
+) {
+  background: var(--glass-surface-strong);
+  border-color: color-mix(in srgb, var(--tile-accent, var(--accent, var(--glass-text))) 60%, var(--glass-border));
+}
+
+/* The sync wrapper owns its surface; its inner title link remains one hit area. */
+html[data-yofa-theme="aurora"] .library-home .sync-entry > a.tile,
+html[data-yofa-theme="aurora"] .library-home .sync-entry > a.tile:hover,
+html[data-yofa-theme="aurora"] .library-home .game-module > .game-project-action,
+html[data-yofa-theme="aurora"] .library-home .game-module > .game-project-action:hover {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-yofa-theme="aurora"] :is(
+  .library-home .game-project-action,
+  .library-home .game-module,
+  .asset-image,
+  .hero-facts > div,
+  .style-metrics > div,
+  .database-rules > article,
+  .prompt-card,
+  .builtins-jump
+) {
+  background: var(--glass-surface-soft);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"] :is(
+  .library-home a.game-project-action:hover,
+  .library-home .game-module:hover,
+  .library-home .game-module:focus-within,
+  .asset-image:hover
+) {
+  background: var(--glass-surface);
+  border-color: color-mix(in srgb, var(--glass-text) 24%, var(--glass-border));
+}
+
+html[data-yofa-theme="aurora"] .library-home .game-project-visual {
+  background: var(--glass-surface-soft);
+}
+html[data-yofa-theme="aurora"] .library-home .game-project-action::after {
+  background: transparent;
+  color: var(--glass-muted);
+}
+html[data-yofa-theme="aurora"] .library-home .manufacturing .skill-entry > .skill-code,
+html[data-yofa-theme="aurora"] .skill-directory .skill-entry > .skill-code {
+  color: var(--glass-muted);
+}
+html[data-yofa-theme="aurora"] .library-home :is(.module-sync-capacity, .package-bytes) {
+  color: var(--glass-muted);
+}
+
+/* Source labels keep their hierarchy on either glass palette. */
+html[data-yofa-theme="aurora"] :is(
+  .library-home .game-project h3,
+  .library-home .game-module:hover > .game-project-action::after,
+  .library-home .game-module:focus-within > .game-project-action::after,
+  .module-overview-grid > .feature-card h2,
+  .support-boundary strong,
+  .asset-image,
+  .sync-consent h2,
+  .sync-consent-size strong,
+  .sync-details-summary,
+  .sync-folders-heading,
+  .sync-access-page [data-sync-access-state],
+  .sync-storage-menu button,
+  .sync-operation-notice button
+) { color: var(--glass-text); }
+
+html[data-yofa-theme="aurora"] :is(
+  .sync-folders-list .sync-folder-empty,
+  .git-folder-state,
+  .sync-operation-notice p,
+  .artwork-skill .case-unavailable,
+  .artwork-skill .case-actions
+) { color: var(--glass-muted); }
+
+html[data-yofa-theme="aurora"] .library-home :is(.label, .skill-entry > strong, .game-project-action strong) { color: var(--glass-text); }
+html[data-yofa-theme="aurora"] .skill-directory .label {
+  color: color-mix(in srgb, var(--tile-accent, var(--glass-text)) 40%, var(--glass-text));
+}
+html[data-yofa-theme="aurora"] :is(.library-home, .skill-directory) .skill-entry-foot > span {
+  color: color-mix(in srgb, var(--accent, var(--green)) 40%, var(--glass-text));
+}
+html[data-yofa-theme="aurora"] .support-page :is(.feature-name, .feature-example > span, .directory-meta, .directory-arrow),
+html[data-yofa-theme="aurora"] .asset-skill-guide :is(a, .asset-skill-guide-action) {
+  color: color-mix(in srgb, var(--accent) 40%, var(--glass-text));
+}
+html[data-yofa-theme="aurora"] .artwork-skill .feature-name,
+html[data-yofa-theme="aurora"] .artwork-skill .case-actions a { color: var(--glass-success); }
+html[data-yofa-theme="aurora"] .artwork-skill .feature-card[data-category="UI"] .feature-name { color: var(--glass-warning); }
+html[data-yofa-theme="aurora"] .artwork-skill .feature-card[data-category="贴图"] .feature-name { color: var(--glass-purple); }
+html[data-yofa-theme="aurora"] .style-collection .style-detail-original { color: var(--glass-success); }
+html[data-yofa-theme="aurora"] .artwork-skill .feature-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-yofa-theme="aurora"] :is(.sync-consent-size, .asset-day[open]) { border-color: var(--glass-border); }
+html[data-yofa-theme="aurora"] .asset-skill-guide > summary:hover { background: var(--glass-surface); }
+
+html[data-yofa-theme="aurora"] :is(
+  .style-collection .artwork-toolbar,
+  .artwork-skill .artwork-toolbar,
+  .skill-directory .skill-directory-head,
+  .support-page .support-heading,
+  .sync-access-page .sync-entry-header
+):not([data-page-toolbar]) {
+  background: var(--glass-surface-strong);
+  border-color: var(--glass-border);
+  border-radius: 0 0 10px 10px;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"] :is(
+  .style-collection .style-picker,
+  .artwork-categories > a,
+  .style-detail-close,
+  .sync-details-close,
+  .sync-option,
+  .sync-mode-switch-btn,
+  .sync-consent button,
+  .sync-access-page main button,
+  .asset-history-preview-action,
+  .asset-history-confirm button,
+  .asset-history-status button,
+  .asset-skill-guide > summary,
+  .case-dialog [data-case-close]
+) {
+  background: var(--glass-surface-soft);
+  border-color: var(--glass-border);
+  color: var(--glass-text);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"] :is(
+  .style-detail-close:hover,
+  .sync-details-close:hover,
+  .sync-option:hover,
+  .sync-mode-switch-btn:hover:not(:disabled),
+  .asset-history-preview-action:hover,
+  .asset-history-confirm button:hover,
+  .asset-skill-guide > summary:hover
+) {
+  background: var(--glass-surface);
+  border-color: color-mix(in srgb, var(--glass-text) 24%, var(--glass-border));
+}
+
+html[data-yofa-theme="aurora"] .support-heading[data-page-header] > div { flex: 1; min-width: 0; }
+html[data-yofa-theme="aurora"] .style-detail-heading[data-page-header] { justify-content: flex-end; }
+html[data-yofa-theme="aurora"] .asset-history-heading .asset-skill-guide-modules {
+  background: var(--glass-surface-strong);
+  box-shadow: var(--glass-shadow);
+}
+
+html[data-yofa-theme="aurora"] :is(
+  .style-detail-dialog,
+  .library-home .sync-details,
+  .sync-storage-menu,
+  .sync-consent,
+  .sync-operation-notice,
+  .asset-history-preview,
+  .case-dialog
+) {
+  background: var(--glass-surface-strong);
+  border-color: var(--glass-border);
+  color: var(--glass-text);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"] :is(
+  .style-detail-dialog,
+  .sync-details,
+  .sync-consent,
+  .asset-history-preview,
+  .case-dialog
+)::backdrop {
+  background: var(--glass-backdrop);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+html[data-yofa-theme="aurora"] :is(.sync-folders-list, .style-image-button, .asset-image-frame, .artwork-skill .case-pane) {
+  background: var(--glass-surface-soft);
+  border-color: var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+html[data-yofa-theme="aurora"] .artwork-skill .feature-case:hover .case-pane { background: var(--glass-surface); }
+html[data-yofa-theme="aurora"] .sync-folders-list li,
+html[data-yofa-theme="aurora"] .asset-skill-guide-modules article + article {
+  border-color: var(--glass-border);
+}
+html[data-yofa-theme="aurora"] .sync-storage-menu button:hover:not(:disabled),
+html[data-yofa-theme="aurora"] .sync-storage-menu button:focus-visible {
+  background: var(--glass-surface);
+}
+html[data-yofa-theme="aurora"] .sync-consent :is(p, .sync-consent-eyebrow, .sync-consent-size > span),
+html[data-yofa-theme="aurora"] .sync-storage-reason,
+html[data-yofa-theme="aurora"] .sync-access-page p {
+  color: var(--glass-muted);
+}
+
+/* Status hues retain their meaning and contrast in the active palette. */
+html[data-yofa-theme="aurora"] :is(.sync-consent .sync-consent-error, .sync-feedback, .asset-history-error) { color: var(--glass-danger); }
+html[data-yofa-theme="aurora"] .sync-consent button[data-confirm] {
+  background: color-mix(in srgb, var(--sync-accent) 18%, var(--glass-surface-strong));
+  border-color: var(--sync-accent);
+  color: var(--glass-text);
+}
+html[data-yofa-theme="aurora"] .sync-consent button[data-stop] { border-color: var(--glass-warning); color: var(--glass-warning); }
+html[data-yofa-theme="aurora"] .sync-consent button.sync-consent-remote {
+  background: transparent;
+  border-color: transparent;
+  color: var(--glass-info);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-yofa-theme="aurora"] .sync-access-page main button { border-color: var(--glass-success); color: var(--glass-success); }
+html[data-yofa-theme="aurora"] .sync-operation-notice[data-status="error"] {
+  background: color-mix(in srgb, var(--glass-danger) 14%, var(--glass-surface-strong));
+  border-color: color-mix(in srgb, var(--glass-danger) 40%, transparent);
+}
+html[data-yofa-theme="aurora"] .sync-operation-notice[data-status="error"] p { color: var(--glass-danger); }
+html[data-yofa-theme="aurora"] .asset-history-delete,
+html[data-yofa-theme="aurora"] .asset-history-confirm button:last-child {
+  border-color: color-mix(in srgb, var(--glass-danger) 40%, transparent);
+}
+html[data-yofa-theme="aurora"] .feature-card.danger-boundary {
+  background: color-mix(in srgb, var(--glass-danger) 10%, var(--glass-surface));
+  border-color: color-mix(in srgb, var(--glass-danger) 35%, transparent);
+}
+html[data-yofa-theme="aurora"] .sync-storage-menu button.danger .sync-storage-label { color: var(--glass-danger); }
+html[data-yofa-theme="aurora"] .sync-storage-menu [data-sync-details],
+html[data-yofa-theme="aurora"] .sync-storage-menu [data-sync-details]:hover:not(:disabled),
+html[data-yofa-theme="aurora"] .sync-storage-menu [data-sync-details]:focus-visible { color: var(--glass-warning) !important; }
+html[data-yofa-theme="aurora"] .sync-storage-menu button:disabled { color: var(--glass-muted); }
+html[data-yofa-theme="aurora"] .sync-folders-list li,
+html[data-yofa-theme="aurora"] [data-git-state="connected"] .git-folder-state,
+html[data-yofa-theme="aurora"] .library-home [data-library-web] .git-folder-state { color: var(--glass-info); }
+html[data-yofa-theme="aurora"] [data-git-state="connecting"] .git-folder-state { color: var(--glass-warning); }
+html[data-yofa-theme="aurora"] .feature-card:target { border-color: var(--glass-success); }
+
+/* Media pixels and diagnostic backgrounds keep their original presentation. */
+html[data-yofa-theme="aurora"] .style-collection .style-detail-image { background: transparent; }
+html[data-yofa-theme="aurora"] .artwork-skill .case-context {
+  background: var(--glass-surface-strong);
+  color: var(--glass-text);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"] .scene-page-topbar:not([data-page-toolbar]) {
+  padding-right: var(--yofa-parent-space);
+  background: var(--glass-surface-strong);
+  border-color: var(--glass-border);
+  color: var(--glass-text);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+html[data-yofa-theme="aurora"] :is(.scene-page-title, .scene-empty h2) { color: var(--glass-text); }
+html[data-yofa-theme="aurora"] :is(.scene-page-back, .scene-empty, .scene-loading) { color: var(--glass-muted); }
+html[data-yofa-theme="aurora"] .scene-page-back:hover { background: var(--glass-surface-soft); color: var(--glass-text); }
+
+@media (max-width: 720px) {
+  html[data-yofa-theme="aurora"] .skill-home .skill-head {
+    flex-direction: row;
+    align-items: center;
+    min-width: 0;
+  }
+  html[data-yofa-theme="aurora"] .skill-home .skill-head h1 {
+    min-width: 0;
+    font-size: 18px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Mobile keeps both game identities and every action in the page's own width. */
+@media (max-width: 600px) {
+  html[data-yofa-theme="aurora"] .library-home .game-project-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+    padding-bottom: 2px;
+  }
+  html[data-yofa-theme="aurora"] .library-home .game-project-grid > .game-project {
+    flex: initial;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: minmax(48px, auto) auto;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 14px;
+  }
+  html[data-yofa-theme="aurora"] .library-home .game-project-visual {
+    grid-column: 1;
+    grid-row: 1;
+    width: 48px;
+    height: 48px;
+    min-height: 0;
+    align-self: center;
+  }
+  html[data-yofa-theme="aurora"] .library-home .game-project-header {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0;
+  }
+  html[data-yofa-theme="aurora"] .library-home .game-project h3 { font-size: 16px; text-align: start; }
+  html[data-yofa-theme="aurora"] .library-home .game-project-actions,
+  html[data-yofa-theme="aurora"] .library-home .game-project-actions:has([data-kind="revenue-split"]) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: var(--module-card-height);
+    gap: 8px;
+  }
+}

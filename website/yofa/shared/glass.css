@@ -1,0 +1,299 @@
+@import url('/shared/glass-home.css?v=transparent-bar-20261123');
+@import url('/shared/glass-workspaces.css?v=transparent-bar-20261124');
+@import url('/shared/glass-tools.css?v=headers-20260930');
+@import url('/shared/tabs.css?v=unified-tabs-20261003-r2');
+
+/* One atmosphere and one material vocabulary, independent of each module's layout. */
+html[data-yofa-theme="aurora"] {
+  color-scheme: dark;
+  overscroll-behavior: none;
+  --glass-color-scheme: dark;
+  --glass-surface: rgba(19, 23, 31, .7);
+  --glass-surface-strong: rgba(13, 17, 24, .88);
+  --glass-surface-soft: rgba(255, 255, 255, .055);
+  --glass-border: rgba(210, 225, 245, .17);
+  --glass-shadow: 0 12px 36px rgba(0, 0, 0, .25);
+  --glass-blur: blur(24px) saturate(155%);
+  --glass-text: #e9eef7;
+  --glass-muted: #aebbd0;
+  --glass-highlight: rgba(255, 255, 255, .07);
+  --glass-backdrop: rgba(2, 5, 11, .6);
+  --glass-hover: rgba(75, 88, 111, .55);
+  --glass-hover-border: rgba(159, 188, 221, .42);
+  --glass-grid: rgba(203, 225, 255, .16);
+  --glass-group: rgba(119, 152, 202, .065);
+  --glass-success: #8ce3bc;
+  --glass-warning: #e8c680;
+  --glass-danger: #ffb9c2;
+  --glass-info: #9dcfff;
+  --glass-purple: #cab8ef;
+  --yofa-parent-space: 52px;
+  --bg: transparent;
+  --panel: var(--glass-surface);
+  --panel2: var(--glass-surface-soft);
+  --raised: rgba(135, 163, 226, .15);
+  --line: var(--glass-border);
+  --text: var(--glass-text);
+  --muted: var(--glass-muted);
+  --page: transparent;
+  --card: var(--glass-surface);
+  --ink-1: var(--glass-text);
+  --ink-2: var(--glass-muted);
+  background: #07090f;
+}
+
+html[data-yofa-theme="aurora"] body {
+  isolation: isolate;
+  background: transparent !important;
+  color: var(--glass-text);
+}
+
+.yofa-aurora {
+  --aurora-intensity: .42;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: -1;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, #121722, #07090f 72%);
+}
+
+/* Broad neon ribbons move behind the glass; only transform and opacity animate. */
+.yofa-aurora::before {
+  content: '';
+  position: absolute;
+  inset: -35%;
+  pointer-events: none;
+  background: linear-gradient(118deg, transparent 22%, rgba(0, 217, 255, .08) 30%, rgba(0, 217, 255, .42) 35%, rgba(105, 97, 255, .3) 41%, transparent 49%, transparent 57%, rgba(255, 55, 180, .35) 64%, rgba(164, 73, 255, .14) 70%, transparent 78%);
+  filter: blur(24px);
+  opacity: calc(var(--aurora-intensity) * .75);
+  will-change: transform, opacity;
+  animation: yofa-neon-ribbon 8s ease-in-out -2s infinite;
+}
+
+.yofa-aurora-field {
+  position: absolute;
+  inset: -35%;
+  pointer-events: none;
+  opacity: calc(var(--aurora-intensity) * .84);
+  will-change: transform, opacity;
+  animation: yofa-aurora-flow 9s ease-in-out -2.5s infinite;
+}
+
+.yofa-aurora-blue {
+  background: radial-gradient(ellipse at 22% 25%, rgba(0, 183, 255, .72), transparent 38%), radial-gradient(ellipse at 80% 80%, rgba(113, 62, 255, .62), transparent 40%);
+}
+.yofa-aurora-rose {
+  background: radial-gradient(ellipse at 82% 22%, rgba(255, 40, 156, .62), transparent 35%), radial-gradient(ellipse at 38% 86%, rgba(175, 54, 255, .54), transparent 39%);
+  animation-name: yofa-aurora-orbit;
+  animation-duration: 11s;
+  animation-delay: -5.5s;
+}
+.yofa-aurora-mint {
+  background: radial-gradient(ellipse at 14% 74%, rgba(0, 240, 203, .46), transparent 34%), radial-gradient(ellipse at 65% 54%, rgba(58, 127, 255, .34), transparent 37%);
+  animation-duration: 10s;
+  animation-delay: -7.5s;
+  animation-direction: reverse;
+}
+@keyframes yofa-aurora-flow {
+  0%, 100% { transform: translate3d(-10%, -6%, 0) scale(1.04); opacity: calc(var(--aurora-intensity) * .72); }
+  25% { transform: translate3d(13%, -2%, 0) scale(1.12); opacity: calc(var(--aurora-intensity) * .98); }
+  50% { transform: translate3d(4%, 12%, 0) scale(1.03); opacity: calc(var(--aurora-intensity) * .8); }
+  75% { transform: translate3d(-12%, 7%, 0) scale(1.14); opacity: calc(var(--aurora-intensity) * .94); }
+}
+@keyframes yofa-aurora-orbit {
+  0%, 100% { transform: translate3d(14%, 9%, 0) scale(1.1); opacity: calc(var(--aurora-intensity) * .9); }
+  25% { transform: translate3d(-4%, 12%, 0) scale(1.04); opacity: calc(var(--aurora-intensity) * .72); }
+  50% { transform: translate3d(-13%, -5%, 0) scale(1.12); opacity: calc(var(--aurora-intensity) * .97); }
+  75% { transform: translate3d(5%, -12%, 0) scale(1.02); opacity: calc(var(--aurora-intensity) * .8); }
+}
+@keyframes yofa-neon-ribbon {
+  0%, 100% { transform: translate3d(-12%, -8%, 0) scale(1.08); opacity: calc(var(--aurora-intensity) * .58); }
+  35% { transform: translate3d(13%, 4%, 0) scale(1.13); opacity: calc(var(--aurora-intensity) * .95); }
+  70% { transform: translate3d(-3%, 12%, 0) scale(1.04); opacity: calc(var(--aurora-intensity) * .74); }
+}
+.yofa-aurora[data-paused="true"]::before,
+.yofa-aurora[data-paused="true"] .yofa-aurora-field { animation-play-state: paused; }
+
+html[data-yofa-theme="aurora"] :where(input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select) {
+  background-color: var(--glass-surface-strong);
+  color: var(--glass-text);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+html[data-yofa-theme="aurora"] :is(input, textarea)::placeholder { color: var(--glass-muted); opacity: .85; }
+html[data-yofa-theme="aurora"] select option { background: #151a24; color: var(--glass-text); }
+html[data-yofa-theme="aurora"] #yofa-parent-navigation > a,
+html[data-yofa-theme="aurora"] #yofa-sync-activity,
+html[data-yofa-theme="aurora"] #yofa-sync-activity-details {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .09), var(--glass-shadow);
+}
+html[data-yofa-theme="aurora"] #yofa-parent-navigation > a { border-color: var(--glass-border); color: var(--glass-text); border-radius: 9px; }
+/* Keep viewport navigation clear of the canvas's native scrollbars. */
+html[data-yofa-theme="aurora"] #yofa-parent-navigation { right: max(24px, env(safe-area-inset-right)); }
+html[data-yofa-theme="aurora"] #yofa-parent-navigation > a:hover { background: rgba(137, 168, 232, .24); }
+html[data-yofa-theme="aurora"][data-sync-activity] { --yofa-parent-space: 150px; }
+html[data-yofa-theme="aurora"] #yofa-sync-activity { color: var(--glass-warning); }
+html[data-yofa-theme="aurora"] #yofa-sync-activity[data-state="error"] { color: var(--glass-danger); }
+html[data-yofa-theme="aurora"] #yofa-sync-activity[data-state="unknown"] { color: var(--glass-muted); }
+html[data-yofa-theme="aurora"] #yofa-sync-activity-details { border-color: var(--glass-border); color: var(--glass-text); border-radius: 16px; }
+html[data-yofa-theme="aurora"] #yofa-sync-activity-details button { background: var(--glass-surface); border-color: var(--glass-border); color: var(--glass-text); }
+html[data-yofa-theme="aurora"] #yofa-sync-activity-details [data-note] { color: var(--glass-muted); }
+html[data-yofa-theme="aurora"] #yofa-sync-activity-details [data-error] { color: var(--glass-danger); }
+html[data-yofa-theme="aurora"] dialog::backdrop { background: var(--glass-backdrop); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html[data-yofa-theme="aurora"] :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline-color: var(--glass-info); }
+
+/* One page title row; the navigation is a separate, square control. */
+html[data-yofa-theme="aurora"] [data-page-header]:not(:where(.yofa-tab-row)) {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--yofa-info-height);
+  min-height: var(--yofa-info-height);
+  gap: var(--yofa-info-gap);
+  padding: var(--yofa-info-padding) 12px;
+  isolation: isolate;
+  background: transparent;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none;
+}
+html[data-yofa-theme="aurora"] [data-page-header].yofa-header-positioned { position: relative; }
+html[data-yofa-theme="aurora"] [data-page-header]:not(:where(.yofa-tab-row))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+html[data-yofa-theme="aurora"] [data-page-header][data-parent-navigation-inline] { padding-right: 12px !important; }
+html[data-yofa-theme="aurora"] [data-page-header] [data-page-title] {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--glass-text);
+  font-family: system-ui, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 650 !important;
+  line-height: 22px !important;
+}
+html[data-yofa-theme="aurora"] [data-page-header] > #yofa-parent-navigation { flex: none; }
+html[data-yofa-theme="aurora"] [data-page-close] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--yofa-control-height);
+  height: var(--yofa-control-height);
+  min-height: var(--yofa-control-height);
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+html[data-yofa-theme="aurora"] .page-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  padding-block: 8px;
+}
+
+/* The calculator's existing light/dark button retains both appearances. */
+html[data-yofa-theme="aurora"][data-theme="light"] {
+  color-scheme: light;
+  --glass-color-scheme: light;
+  --glass-surface: rgba(255, 255, 255, .64);
+  --glass-surface-strong: rgba(255, 255, 255, .84);
+  --glass-surface-soft: rgba(255, 255, 255, .32);
+  --glass-border: rgba(255, 255, 255, .76);
+  --glass-shadow: 0 12px 36px rgba(57, 75, 124, .12);
+  --glass-text: #18243a;
+  --glass-muted: #52617b;
+  --glass-highlight: rgba(255, 255, 255, .45);
+  --glass-backdrop: rgba(36, 49, 77, .24);
+  --glass-hover: rgba(255, 255, 255, .78);
+  --glass-hover-border: rgba(61, 113, 172, .42);
+  --glass-grid: rgba(54, 78, 112, .21);
+  --glass-group: rgba(255, 255, 255, .2);
+  --glass-success: #237649;
+  --glass-warning: #875d1e;
+  --glass-danger: #a33144;
+  --glass-info: #286fa3;
+  --glass-purple: #675499;
+  --raised: rgba(255, 255, 255, .7);
+  background: #e9eefb;
+}
+html[data-yofa-theme="aurora"][data-theme="light"] .yofa-aurora { --aurora-intensity: .48; background: radial-gradient(ellipse at 50% 0%, #f5f8ff, #e9e6fb 72%); }
+html[data-yofa-theme="aurora"][data-theme="light"] select option { background: #f2f6ff; }
+html[data-yofa-theme="aurora"][data-embedded-planning="true"] { background: transparent; overscroll-behavior: auto; }
+
+/* Keep atmosphere visible through outer toolbars; individual controls remain glass. */
+html[data-yofa-theme="aurora"] [data-page-toolbar] {
+  height: auto;
+  min-height: var(--yofa-toolbar-height, 40px);
+  padding-block: var(--yofa-toolbar-padding, 2px);
+}
+html[data-yofa-theme="aurora"] [data-page-toolbar]:not(.yofa-tab-row),
+html[data-yofa-theme="aurora"] [data-page-toolbar] [data-toolbar-content],
+html[data-yofa-theme="aurora"] [data-page-toolbar] [data-toolbar-actions] {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-yofa-theme="aurora"] [data-page-toolbar]::before,
+html[data-yofa-theme="aurora"] [data-page-toolbar]::after,
+html[data-yofa-theme="aurora"] [data-page-toolbar] [data-toolbar-content]::before,
+html[data-yofa-theme="aurora"] [data-page-toolbar] [data-toolbar-content]::after {
+  content: none !important;
+  display: none !important;
+}
+html[data-yofa-theme="aurora"] [data-page-toolbar] [data-toolbar-content] { padding: 0 !important; flex-wrap: nowrap !important; }
+html[data-yofa-theme="aurora"] [data-page-toolbar][hidden],
+html[data-yofa-theme="aurora"] [data-page-toolbar] [hidden],
+html[data-yofa-theme="aurora"] [data-page-toolbar] [data-toolbar-description],
+html[data-yofa-theme="aurora"] [data-page-toolbar] [data-page-title]:not([data-toolbar-identity]) { display: none !important; }
+
+@media (max-width: 620px) {
+  html[data-yofa-theme="aurora"] { --glass-blur: blur(16px) saturate(145%); --yofa-parent-space: 52px; }
+  html[data-yofa-theme="aurora"][data-sync-activity] { --yofa-parent-space: 150px; }
+  .yofa-aurora::before { filter: blur(18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yofa-aurora::before, .yofa-aurora-field { animation: none; will-change: auto; }
+}
+@media (prefers-contrast: more) {
+  html[data-yofa-theme="aurora"] { --glass-surface: rgba(13, 17, 24, .95); --glass-surface-strong: #0d1118; --glass-border: rgba(225, 239, 255, .48); }
+  html[data-yofa-theme="aurora"][data-theme="light"] { --glass-surface: rgba(255, 255, 255, .94); --glass-surface-strong: #fff; --glass-border: #6e7f9b; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-yofa-theme="aurora"] { --glass-surface: rgba(13, 17, 24, .95); --glass-surface-strong: rgba(13, 17, 24, .98); }
+  html[data-yofa-theme="aurora"][data-theme="light"] { --glass-surface: rgba(255, 255, 255, .94); --glass-surface-strong: rgba(255, 255, 255, .98); }
+}
+@media (forced-colors: active) {
+  .yofa-aurora { display: none; }
+  html[data-yofa-theme="aurora"],
+  html[data-yofa-theme="aurora"][data-theme="light"] { --glass-surface: Canvas; --glass-surface-strong: Canvas; --glass-surface-soft: Canvas; --glass-text: CanvasText; --glass-muted: CanvasText; --glass-border: CanvasText; --glass-shadow: none; background: Canvas; }
+}

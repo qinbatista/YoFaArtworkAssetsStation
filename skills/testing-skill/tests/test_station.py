@@ -21,6 +21,7 @@ from psd_tools import PSDImage
 
 from station.alignment import Alignment, BUNDLE, POLICY_SOURCES, PROJECT, RULE_SOURCES
 from station.library import Library, sha_file
+from station.presentation import BUNDLED, STYLES, THEME
 from station.server import StationServer
 from station.splitting import visible_match
 
@@ -42,8 +43,8 @@ class ArtworkStationTests(unittest.TestCase):
         self.library = self.root / "library"
 
     @contextmanager
-    def website(self):
-        with StationServer(0, Library(self.library), Alignment(standalone=True)) as server:
+    def website(self, alignment=None):
+        with StationServer(0, Library(self.library), alignment or Alignment(standalone=True)) as server:
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()
             self.url = "http://127.0.0.1:" + str(server.server_address[1])
@@ -87,6 +88,12 @@ class ArtworkStationTests(unittest.TestCase):
             upload = uuid4().hex
             item = self.upload(image, "树.png", folder, upload=upload)
             self.assertEqual(self.upload(image, "树.png", folder, upload=upload)["id"], item["id"])
+            workspaces = self.request("/api/library")["workspaces"]
+            self.assertEqual([entry["game"] for entry in workspaces], ["spritetamer", "gold-rush", "bullet-time"])
+            game_folders = [self.request("/api/workspaces", {"game": entry["game"]})["id"] for entry in workspaces]
+            self.assertEqual(game_folders, [entry["folder"] for entry in workspaces])
+            self.assertEqual(self.request("/api/workspaces", {"game": workspaces[0]["game"]})["id"], game_folders[0])
+            self.request("/api/folders/" + folder, {"name": "树与图标"})
             empty = self.upload(b"", "空文件.data", folder)
             self.assertEqual(self.request("/api/materials/" + empty["id"] + "/original"), b"")
             self.request("/api/materials/" + item["id"], {"ui": True, "position": [51, 73]})
@@ -124,6 +131,8 @@ class ArtworkStationTests(unittest.TestCase):
             reopened = next(asset for asset in catalog["materials"] if asset["id"] == item["id"])
             self.assertEqual([reopened["x"], reopened["y"], reopened["folder"]], [51, 73, folder])
             self.assertEqual(reopened["version"], v2["version"])
+            self.assertEqual((reopened["versionNumber"], reopened["versionCount"]), (2, 2))
+            self.assertIn({"id": folder, "name": "树与图标", "parent": "root"}, catalog["folders"])
             inspection = self.request("/api/inspect?id=" + ui["id"])
             self.assertEqual(inspection["members"][0]["version"], item["version"])
             self.assertEqual(self.request("/api/materials/" + item["id"] + "/original"), revision)
@@ -211,3 +220,22 @@ class ArtworkStationTests(unittest.TestCase):
         fallback = alignment.current()
         self.assertEqual(fallback["status"], "bundled")
         self.assertEqual(fallback["atlasMemberLimit"], json.loads(BUNDLE.read_text())["atlasMemberLimit"])
+
+    def test_original_styles_load_live_and_fall_back_to_the_bundle(self):
+        recorded = json.loads((BUNDLED / "source.json").read_text(encoding="utf-8"))["sha256"]
+        routes = {**STYLES, THEME: THEME.lstrip("/")}
+        self.assertEqual(set(routes.values()), set(recorded))
+        source = self.root / "YoFaAssets"
+        url = "/ui/materials.css"
+        style = source / "website" / routes[url]
+        style.parent.mkdir(parents=True)
+        style.write_bytes(b".material-folder { color: white; }")
+        with self.website(Alignment(source)):
+            self.assertEqual(self.request(url), style.read_bytes())
+            style.write_bytes(b".material-folder { color: yellow; }")
+            self.assertEqual(self.request(url), style.read_bytes())
+            style.unlink()
+            self.assertEqual(self.request(url), (BUNDLED / routes[url]).read_bytes())
+        with self.website():
+            for route, relative in routes.items():
+                self.assertEqual(hashlib.sha256(self.request(route)).hexdigest(), recorded[relative])

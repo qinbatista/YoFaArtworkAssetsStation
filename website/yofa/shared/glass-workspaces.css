@@ -1,0 +1,766 @@
+/* Workspace surfaces. Media, document paper and saved canvas geometry stay owned by their modules. */
+html[data-yofa-theme="aurora"] :is(#planningRoot, .ui-shell, .atlas-shell, .unity-scenes-page, .scene-documents-page),
+html[data-yofa-theme="aurora"] body:has(#mapShell),
+html[data-yofa-theme="aurora"] body:has(#exampleSelect),
+html[data-yofa-theme="aurora"] .scene-materials-standalone {
+  --background: transparent;
+  --surface: var(--glass-surface);
+  --surface-2: var(--glass-surface-soft);
+  --line: var(--glass-border);
+  --line-strong: var(--glass-border);
+  --text: var(--glass-text);
+  --ink: var(--glass-text);
+  --muted: var(--glass-muted);
+  --blue: var(--glass-info);
+  --green: var(--glass-success);
+  --gold: var(--glass-warning);
+  --accent: var(--glass-info);
+  --panel: var(--glass-surface);
+  --paper: transparent;
+  --panel-2: var(--glass-surface-soft);
+  --panel-soft: var(--glass-surface-soft);
+  --panel-raised: var(--glass-surface);
+  --sm-panel: transparent;
+  --sm-shell: var(--glass-surface);
+  --sm-ink: var(--glass-text);
+  --sm-muted: var(--glass-muted);
+  --sm-line: var(--glass-border);
+  color: var(--glass-text);
+}
+
+:host([data-yofa-theme="aurora"]) {
+  color-scheme: var(--glass-color-scheme);
+  --background: transparent;
+  --surface: var(--glass-surface);
+  --line: var(--glass-border);
+  --text: var(--glass-text);
+  --muted: var(--glass-muted);
+  --accent: var(--glass-info);
+  background: transparent;
+  color: var(--glass-text);
+}
+
+/* The page canvas reveals the shared aurora; its quiet alignment grid stays visible. */
+html[data-yofa-theme="aurora"] :is(.ui-shell, .workspace-stage, .workspace-canvas, .atlas-shell, .unity-scenes-page, .scene-documents-page, .scene-documents-frame, .scene-materials-page, .scene-materials-comparison, .scene-materials-material-pane, .scene-materials-side, .scene-materials-origin, .scene-materials-story),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.detail, .scene-workspace-layout, .detail-scroll, .scene-concept-column, .preview-stage),
+html[data-yofa-theme="aurora"] body:has(#exampleSelect),
+:host([data-yofa-theme="aurora"]) :is(.library, .editor, .ui-version-group, .ui-detail-content, .scene-subpage-frame, .version-preview-stage) {
+  background: transparent;
+}
+
+html[data-yofa-theme="aurora"] :is(.ui-shell, .atlas-shell, .image-dialog, .unity-scenes-page, .unity-scene-dialog) :is(.game-cover, .image-stage, .source-preview, .source-layers, .element-preview, .dialog-stage, .unity-scene-cover),
+:host([data-yofa-theme="aurora"]) :is(.ui-original-preview, .ui-reference-preview-frame, .scene-document-preview) {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"] .atlas-shell :is(.element-button, .planned-child, .empty-state) {
+  background: var(--glass-surface);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+}
+
+html[data-yofa-theme="aurora"] body:has(#mapShell) .map-shell,
+:host([data-yofa-theme="aurora"]) .viewport,
+:host([data-yofa-theme="aurora"]) .scene-materials:has(.scene-grid) {
+  background-color: transparent;
+  background-image: radial-gradient(var(--glass-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.workspace-page-title[data-toolbar-identity] {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--glass-text, inherit);
+  font: 650 16px/22px system-ui, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-page-message {
+  margin: 0;
+  padding: 12px;
+  color: var(--glass-muted, inherit);
+  font: 500 14px/20px system-ui, sans-serif;
+}
+
+/* Stationary toolbars retain their original one-row structure. */
+html[data-yofa-theme="aurora"] :is(.workspace-header, .picker-bar, .unity-scenes-header, .unity-scenes-status-row, .unity-scene-dialog-header, .scene-materials-header, .scene-map-checker-header, .scene-documents-header):not(.yofa-tab-row),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(#sceneEditorToolbar, .preview-toolbar, .materials-tabs, .canvas-opacity-bar, .story-reader-header, .image-lightbox-top):not(.yofa-tab-row),
+html[data-yofa-theme="aurora"] body:has(#exampleSelect) :is(.topbar, .focus-toolbar),
+:host([data-yofa-theme="aurora"]) :is(.page-header, .canvas-footer, .material-reference-heading, .reference-contents-heading, .reference-ui-detail-heading, .versions-heading, .sync-details-heading, .scene-subpage-header, .ui-detail-identity, .ui-position-controls):not(.yofa-tab-row) {
+  background: var(--glass-surface);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+/* Keep the scene toolbar transparent without changing fixed overlays' viewport owner. */
+html[data-yofa-theme="aurora"] body:has(#mapShell) #sceneEditorToolbar {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+html[data-yofa-theme="aurora"] #sceneEditorToolbar #yofa-parent-navigation > a {
+  background: var(--glass-surface-strong);
+  border-color: var(--glass-border);
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"] #sceneEditorToolbar #yofa-parent-navigation > a:hover {
+  background: var(--glass-hover);
+  border-color: var(--glass-hover-border);
+}
+
+/* Main panels use one glass boundary per existing functional group. */
+html[data-yofa-theme="aurora"] :is(.game-card, .source-panel, .elements-panel, .unity-scene-summary, .unity-scene-artwork, .unity-scene-file, .scene-document-open),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.preview, .version-panel, .monster-strip, .assets, .controls, .trash-panel, .sync-progress-panel, .asset-sync-panel, .image-lightbox-panel),
+html[data-yofa-theme="aurora"] body:has(#exampleSelect) :is(.comparison-card, .materials-section, .explanation-section, .material-card, .base-plate-card),
+:host([data-yofa-theme="aurora"]) :is(.folder, .folder-column, .ui-components, .ui-runtime-component) {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+html[data-yofa-theme="aurora"] :is(.game-card, .source-panel, .elements-panel, .unity-scene-summary, .unity-scene-artwork, .unity-scene-file, .scene-document-open),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.preview, .version-panel, .monster-strip, .assets, .controls, .trash-panel, .sync-progress-panel, .image-lightbox-panel),
+html[data-yofa-theme="aurora"] body:has(#exampleSelect) :is(.comparison-card, .materials-section, .explanation-section, .material-card, .base-plate-card),
+:host([data-yofa-theme="aurora"]) :is(.folder, .ui-components, .ui-runtime-component) {
+  border-color: var(--glass-border);
+}
+
+/* Repeated world-space nodes use a lighter blur to keep pan and zoom responsive. */
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.map-node, .asset-thumb, .monster-strip-grid figure, .version-thumb, .trash-item),
+:host([data-yofa-theme="aurora"]) :is(.canvas-node, .version-thumbnail, .ui-component-preview, .ui-component-pending, .scene-grid .scene-index-scene) {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  backdrop-filter: blur(10px) saturate(135%);
+  box-shadow: 0 4px 18px rgba(47, 66, 102, .12);
+}
+
+:host([data-yofa-theme="aurora"]) .material-folder {
+  color: var(--glass-text);
+}
+
+:host([data-yofa-theme="aurora"]) .canvas-node[data-planning-kind] {
+  box-shadow: 0 0 0 1px var(--tag-color), 0 0 17px var(--tag-glow), 0 4px 18px rgba(2, 6, 23, .18);
+}
+
+:host([data-yofa-theme="aurora"]) .canvas-group {
+  background: var(--glass-group);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(4px) saturate(120%);
+  backdrop-filter: blur(4px) saturate(120%);
+}
+
+/* Dialogs and popovers need a stronger tint to remain legible above busy media. */
+html[data-yofa-theme="aurora"] :is(.image-dialog, .ui-detail-dialog, .unity-scene-dialog, .scene-materials-dialog, .scene-materials-review-dialog, .scene-map-checker-dialog, .scene-map-context-menu, .scene-materials-copy-toast),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.image-lightbox, .story-reader, .scene-documents-dialog, .asset-context-menu, .scene-context-menu, .node-context-menu, .version-context-menu),
+:host([data-yofa-theme="aurora"]) :is(dialog, .context-menu, .scene-index-menu, .trash-label, .ui-position-status) {
+  background: var(--glass-surface-strong);
+  border-color: var(--glass-border);
+  color: var(--glass-text);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+html[data-yofa-theme="aurora"] :is(.image-dialog, .ui-detail-dialog, .unity-scene-dialog, .scene-materials-dialog, .scene-materials-review-dialog, .scene-map-checker-dialog)::backdrop,
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.story-reader, .scene-documents-dialog)::backdrop,
+:host([data-yofa-theme="aurora"]) dialog::backdrop {
+  background: var(--glass-backdrop);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Modal menus keep viewport coordinates; glass belongs to a sibling decoration. */
+html[data-yofa-theme="aurora"] body:has(#mapShell, #exampleSelect, .ui-shell, .atlas-shell, .unity-scenes-page, .scene-documents-page, .scene-materials-page) dialog[open],
+:host([data-yofa-theme="aurora"]) dialog[open] {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-yofa-theme="aurora"] body:has(#mapShell, #exampleSelect, .ui-shell, .atlas-shell, .unity-scenes-page, .scene-documents-page, .scene-materials-page) dialog[open]::before,
+:host([data-yofa-theme="aurora"]) dialog[open]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Compact controls share the glass vocabulary while state colors stay explicit below. */
+html[data-yofa-theme="aurora"] .tasks-toolbar :is(button, select, input[type="month"], summary),
+html[data-yofa-theme="aurora"] :is(.ui-shell, .atlas-shell, .unity-scenes-page, .unity-scene-dialog, .scene-documents-page, .scene-materials-page, .scene-materials-dialog, .scene-materials-review-dialog, .scene-map-checker-dialog) :is(button, select, input[type="search"], input[type="text"]),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(button, select, input[type="text"], input[type="search"]),
+html[data-yofa-theme="aurora"] body:has(#exampleSelect) :is(button, select, .back-link, .json-link),
+:host([data-yofa-theme="aurora"]) :is(button, select, textarea, input[type="search"], input[type="text"], input[type="number"]):not([data-planning-tag]):not([data-index-kind]):not(.ui-split-badge):not(.inline-text-editor) {
+  background: var(--glass-surface-soft);
+  border-color: var(--glass-border);
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"] .tasks-toolbar :is(button, select, input[type="month"], summary):hover:not(:disabled),
+html[data-yofa-theme="aurora"] :is(.ui-shell, .atlas-shell, .unity-scenes-page, .unity-scene-dialog, .scene-documents-page, .scene-materials-page, .scene-materials-dialog, .scene-materials-review-dialog, .scene-map-checker-dialog) button:hover:not(:disabled),
+html[data-yofa-theme="aurora"] body:has(#mapShell) button:hover:not(:disabled),
+html[data-yofa-theme="aurora"] body:has(#exampleSelect) button:hover:not(:disabled),
+:host([data-yofa-theme="aurora"]) button:hover:not(:disabled):not([data-planning-tag]):not([data-index-kind]):not(.ui-split-badge) {
+  background: var(--glass-hover);
+  border-color: var(--glass-hover-border);
+}
+
+html[data-yofa-theme="aurora"] :is(.ui-shell, .atlas-shell, .unity-scenes-page, .unity-scene-dialog, .scene-materials-page, .scene-materials-dialog, .scene-map-checker-dialog) :is(button[aria-selected="true"], button[aria-pressed="true"]):not(.yofa-tab-list > button),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.materials-tabs button[aria-selected="true"], .concept-tools button[aria-pressed="true"], .material-version-choice.current):not(.yofa-tab-list > button),
+:host([data-yofa-theme="aurora"]) :is(.scene-subpage-tabs button[aria-selected="true"], .material-reference-folder[aria-pressed="true"]):not(.yofa-tab-list > button) {
+  background: rgba(112, 171, 248, .2);
+  border-color: rgba(67, 127, 184, .5);
+}
+
+html[data-yofa-theme="aurora"] body:has(#mapShell) .canvas-layer-group button[aria-pressed="true"],
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.version-card-swap-button, .material-version-choice.current),
+html[data-yofa-theme="aurora"] .scene-map-checker-dialog button.scene-map-checker-sync,
+html[data-yofa-theme="aurora"] body:has(#mapShell) .scene-map-checker-dialog button.scene-map-checker-sync {
+  background: rgba(71, 158, 116, .25);
+  border-color: rgba(125, 226, 170, .5);
+  color: var(--glass-success);
+}
+
+html[data-yofa-theme="aurora"] .scene-map-checker-dialog button.scene-map-checker-restore,
+html[data-yofa-theme="aurora"] body:has(#mapShell) .scene-map-checker-dialog button.scene-map-checker-restore {
+  background: rgba(158, 119, 59, .24);
+  border-color: rgba(238, 193, 124, .42);
+  color: var(--glass-warning);
+}
+
+html[data-yofa-theme="aurora"] .scene-map-checker-dialog button.scene-map-checker-sync:hover:not(:disabled),
+html[data-yofa-theme="aurora"] body:has(#mapShell) .scene-map-checker-dialog button.scene-map-checker-sync:hover:not(:disabled) {
+  background: rgba(71, 158, 116, .38);
+}
+
+html[data-yofa-theme="aurora"] .scene-map-checker-dialog button.scene-map-checker-restore:hover:not(:disabled),
+html[data-yofa-theme="aurora"] body:has(#mapShell) .scene-map-checker-dialog button.scene-map-checker-restore:hover:not(:disabled) {
+  background: rgba(158, 119, 59, .36);
+}
+
+/* Unity's add slot is a drop region, while the website's slot is an upload button. */
+html[data-yofa-theme="aurora"] :is(.scene-materials-page, .scene-materials-dialog) .scene-map-add {
+  background: var(--glass-surface);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+}
+
+html[data-yofa-theme="aurora"] :is(.scene-materials-page, .scene-materials-dialog) .scene-map-add:hover:not(:disabled),
+html[data-yofa-theme="aurora"] :is(.scene-materials-page, .scene-materials-dialog) .scene-map-add:focus-visible,
+html[data-yofa-theme="aurora"] .scene-materials-side.scene-materials-drop-target .scene-map-unity-add {
+  background: rgba(82, 137, 178, .24);
+  border-color: rgba(169, 219, 240, .65);
+}
+
+html[data-yofa-theme="aurora"] .scene-materials-side.scene-materials-drop-target {
+  background: rgba(82, 137, 178, .1);
+}
+
+html[data-yofa-theme="aurora"] #websiteMaterials .scene-map-group.scene-map-version-drop-target .scene-map-variant {
+  background: rgba(82, 137, 178, .24);
+}
+
+html[data-yofa-theme="aurora"] :is(.scene-materials-page, .scene-materials-dialog) .scene-map-variant {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"] body:has(#mapShell) button.primary[data-generation-state="running"] {
+  background: rgba(236, 191, 85, .42);
+  border-color: rgba(245, 190, 82, .9);
+  color: var(--glass-warning);
+}
+
+html[data-yofa-theme="aurora"] body:has(#mapShell) button.primary[data-generation-state="waiting"] {
+  background: rgba(117, 184, 229, .34);
+  border-color: rgba(103, 190, 255, .9);
+  color: var(--glass-info);
+}
+
+html[data-yofa-theme="aurora"] body:has(#mapShell) button.primary[data-generation-state="complete"] {
+  background: rgba(103, 201, 143, .34);
+  border-color: rgba(97, 211, 148, .9);
+  color: var(--glass-success);
+}
+
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(button.destructive, .delete-asset-button, .delete-monster-button, .delete-scene-button),
+:host([data-yofa-theme="aurora"]) :is(button.danger, .scene-index-remove) {
+  color: var(--glass-danger);
+}
+
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(button.destructive, .delete-asset-button, .delete-monster-button, .delete-scene-button):hover,
+:host([data-yofa-theme="aurora"]) :is(button.danger, .scene-index-remove):hover {
+  background: rgba(215, 97, 114, .2);
+  border-color: rgba(178, 67, 80, .45);
+}
+
+/* Context menu rows and folder openers keep a single enclosing surface. */
+html[data-yofa-theme="aurora"] .scene-map-context-menu button,
+html[data-yofa-theme="aurora"] .scene-map-context-menu [role="menuitem"],
+:host([data-yofa-theme="aurora"]) :is(.context-menu, .scene-index-menu) :is(button, a),
+:host([data-yofa-theme="aurora"]) :is(.folder-open, .material-reference-folder, .reference-contents-item, .scene-index-upload) {
+  background: transparent;
+}
+
+:host([data-yofa-theme="aurora"]) :is(.context-menu, .scene-index-menu) :is(button, a):hover,
+:host([data-yofa-theme="aurora"]) :is(.folder-open, .material-reference-folder, .reference-contents-item, .scene-index-upload):hover {
+  background: rgba(116, 160, 210, .15);
+}
+
+html[data-yofa-theme="aurora"] .scene-map-context-menu [role="menuitem"]:hover,
+html[data-yofa-theme="aurora"] .scene-map-context-menu [role="menuitem"]:focus-visible {
+  background: rgba(116, 160, 210, .15);
+}
+
+/* Captions remain in their existing bounds with a local tint for text contrast. */
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.node-copy, .material-caption, .monster-caption, .preview-title-glass),
+html[data-yofa-theme="aurora"] :is(.scene-map-title, .scene-map-filename, .scene-map-controls),
+:host([data-yofa-theme="aurora"]) :is(.node-caption, .scene-document-caption, .scene-index-scene-details, .material-folder-count, .ui-collection-count, .ui-collection-progress) {
+  background: var(--glass-surface-strong);
+  color: var(--glass-text);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+}
+
+:host([data-yofa-theme="aurora"]) .canvas-node .planning-tag-badge {
+  background: color-mix(in srgb, var(--tag-surface) 76%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+:host([data-yofa-theme="aurora"]) .planning-tag-warning p {
+  background: color-mix(in srgb, var(--glass-warning) 12%, var(--glass-surface-strong));
+  color: var(--glass-warning);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+:host([data-yofa-theme="aurora"]) .context-menu [data-planning-tag][aria-checked="true"],
+:host([data-yofa-theme="aurora"]) .context-menu :is([data-planning-tag], [data-index-kind]):hover {
+  background: color-mix(in srgb, var(--tag-surface) 76%, transparent);
+  color: var(--tag-light);
+}
+
+:host([data-yofa-theme="aurora"]) .context-menu button.ui-material-action {
+  background: rgba(155, 115, 208, .18);
+  color: var(--glass-purple);
+}
+
+/* Truthful loading/error surfaces keep their original icons and semantic colors. */
+html[data-yofa-theme="aurora"] :is(.page-status, .dialog-copy-status, .ui-detail-dialog-status, .scene-materials-loading-card, .scene-materials-copy-toast),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.scene-load-status, .scene-create-toolbar, .status, .canvas-asset-notice, .cache-s3-target),
+html[data-yofa-theme="aurora"] body:has(#exampleSelect) :is(.topbar-actions, .status-pill, .focus-status, .policy-strip span, .policy-strip strong, .component-tree, .size-audit-summary, .alignment-metric, .focus-failures, .difference-details),
+:host([data-yofa-theme="aurora"]) :is(.download-gate, .notice, .drop-hint, .reference-add-item, .ui-component-add, .ui-position-status, #referenceUiDetailStatus) {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+html[data-yofa-theme="aurora"] .scene-map-checker-overlay {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* The shell's glass stays still while long Unity source lists scroll in their body. */
+html[data-yofa-theme="aurora"] .unity-scene-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+html[data-yofa-theme="aurora"] .unity-scene-dialog-header {
+  flex: none;
+}
+
+html[data-yofa-theme="aurora"] .unity-scene-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* The native source dialog is a sibling of its page, so its labels need their own scope. */
+html[data-yofa-theme="aurora"] .unity-scene-dialog :is(.unity-scene-artwork figcaption, .unity-scene-file > span:last-child) {
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"] .unity-scene-dialog :is(.unity-scene-detail-meta, .unity-scene-source-path, .unity-scene-artwork-empty, .unity-scene-empty) {
+  color: var(--glass-muted);
+}
+
+html[data-yofa-theme="aurora"] .image-dialog .material-id {
+  color: var(--glass-info);
+}
+
+html[data-yofa-theme="aurora"] .image-dialog .material-id:disabled {
+  color: var(--glass-muted);
+}
+
+/* Theme tokens keep legacy text colors legible in both DOM scopes. */
+html[data-yofa-theme="aurora"] :is(.scene-materials-page, .scene-materials-dialog) {
+  --sm-ink: var(--glass-text);
+  --sm-muted: var(--glass-muted);
+  --sm-line: var(--glass-border);
+  --sm-panel: transparent;
+  --sm-shell: var(--glass-surface);
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"] :is(.ui-shell, .atlas-shell, .unity-scenes-page, .scene-documents-page, .scene-materials-page, .scene-materials-dialog, .scene-materials-review-dialog, .scene-map-checker-dialog) :is(h1, h2, h3, .material-id, #uiDetailIdentityNumber, .scene-map-title, .scene-map-filename, .scene-map-context-menu [role="menuitem"], .scene-materials-origin, .scene-materials-origin-label, .unity-scenes-zoom output, .unity-scene-artwork figcaption),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.section-title, .scene-title, .scene-editor-doc-tools button, .scene-create-empty strong, .node-copy strong, .material-caption, .monster-caption, .trash-panel-header, .version-card-title, .material-empty strong, .scene-documents-heading h2, #lightboxDownload),
+:host([data-yofa-theme="aurora"]) :is(.node-caption, .text-node, .empty-canvas strong, .scene-subpage-header, .scene-index-scene-name, .scene-index-menu > *, .reference-contents-caption, .reference-contents-heading strong, .reference-ui-detail-heading strong) {
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"] :is(.ui-shell, .atlas-shell, .unity-scenes-page, .scene-documents-page, .scene-materials-page, .scene-materials-dialog, .scene-materials-review-dialog, .scene-map-checker-dialog) :is(.eyebrow, .scene-documents-intro, .scene-documents-status, .scene-document-copy p, .scene-materials-scene-id, .scene-materials-meta, .scene-map-empty, .scene-map-note, .scene-materials-loading-message, .scene-materials-source-path, .unity-scene-summary-count, .unity-scene-summary-variants, .unity-scene-summary-id, .unity-scene-cover-empty, .unity-scene-detail-meta, .unity-scene-artwork-empty, .unity-scene-source-path, .unity-scene-empty),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(#sceneCreateStatus, .scene-create-empty, .node-copy span, .version-meta, .cache-s3-target, .materials-tabs button span, .asset-thumb .material-origin, .material-empty, .story-reference-fragment h3, .scene-documents-kicker, .material-upload-button > small),
+:host([data-yofa-theme="aurora"]) :is(.scene-subpage-scene-id, .scene-index-scene-id, .scene-index-caption > span, .scene-index-empty, .folder-placeholder, .system-folder-caption, .material-reference-caption small) {
+  color: var(--glass-muted);
+}
+
+html[data-yofa-theme="aurora"] :is(.ui-shell, .atlas-shell, .unity-scenes-page, .scene-documents-page, .scene-materials-page, .scene-materials-dialog) :is(.image-version, .scene-document-cover, .scene-documents-empty, .screen-code, .ui-folder-link, .source-preview span, .unity-scene-file img, .unity-scene-file-icon),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.node-preview, .count-badge, .pager-label),
+:host([data-yofa-theme="aurora"]) :is(.canvas-node > img, .canvas-node > video, .canvas-node .ui-reference-preview, .text-node, .reference-contents-image, .ui-reference-preview-frame) {
+  background: var(--glass-surface-soft);
+}
+
+html[data-yofa-theme="aurora"] .atlas-shell :is(.screen-code, .ui-folder-link, .source-preview span),
+html[data-yofa-theme="aurora"] body:has(#exampleSelect) :is(.back-link, .json-link, .show-all-button) {
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"] .atlas-shell .source-mode-button[aria-pressed="true"] {
+  background: rgba(237, 192, 92, .26);
+  color: var(--glass-warning);
+}
+
+html[data-yofa-theme="aurora"] body.editor-open #sceneEditorToolbar #trashButton,
+html[data-yofa-theme="aurora"] body.editor-open #sceneEditorToolbar #trashButton .trash-label {
+  background: var(--glass-surface-strong);
+  border-color: var(--glass-border);
+  color: var(--glass-text);
+}
+
+:host([data-yofa-theme="aurora"]) .image-unavailable::before {
+  color: var(--glass-muted);
+}
+
+html[data-yofa-theme="aurora"] :is(.page-status, .dialog-copy-status, .ui-detail-dialog-status, .scene-materials-loading-card, .scene-materials-copy-toast),
+html[data-yofa-theme="aurora"] body:has(#mapShell) :is(.scene-load-status, .scene-create-toolbar, .status, .canvas-asset-notice, .cache-s3-target),
+:host([data-yofa-theme="aurora"]) :is(.download-gate, .notice, .drop-hint, .reference-add-item, .ui-component-add, .ui-position-status, #referenceUiDetailStatus) {
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"] :is(.page-status, .dialog-copy-status, .ui-detail-dialog-status)[data-state="error"],
+html[data-yofa-theme="aurora"] :is(.scene-materials-review-status, .scene-materials-loading-card[data-state="error"], .scene-materials-review-stage .video-error),
+:host([data-yofa-theme="aurora"]) :is(.scene-index-failure, .scene-preview-failure, .video-error) {
+  color: var(--glass-danger);
+}
+
+/* Review comments remain outside the original and retain annotation selection colors. */
+html[data-yofa-theme="aurora"] .image-review :is(button, .image-review-comment),
+:host([data-yofa-theme="aurora"]) .image-review :is(button, .image-review-comment) {
+  background: var(--glass-surface-soft);
+  color: var(--glass-text);
+}
+
+html[data-yofa-theme="aurora"] .image-review .image-review-corner-close,
+:host([data-yofa-theme="aurora"]) .image-review .image-review-corner-close {
+  background: transparent;
+}
+
+html[data-yofa-theme="aurora"] .image-review-modes button[aria-pressed="true"],
+:host([data-yofa-theme="aurora"]) .image-review-modes button[aria-pressed="true"] {
+  background: rgba(88, 162, 228, .3);
+}
+
+:host([data-yofa-theme="aurora"]) .folder-column h2 { color: var(--glass-text); }
+:host([data-yofa-theme="aurora"]) .scene-document-caption strong { color: var(--glass-text); }
+:host([data-yofa-theme="aurora"]) .scene-document-caption span { color: var(--glass-muted); }
+
+/* Keep focus and hover crisp without moving workspace controls or cards. */
+html[data-yofa-theme="aurora"] :is(.unity-scene-summary, .unity-scene-file, .scene-document-open):hover,
+html[data-yofa-theme="aurora"] :is(.unity-scene-summary, .unity-scene-file, .scene-document-open):focus-visible {
+  background: var(--glass-hover);
+  border-color: var(--glass-hover-border);
+}
+
+@media (max-width: 620px) {
+  :host([data-yofa-theme="aurora"]) .folders.kanban {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 12px;
+  }
+
+  html[data-yofa-theme="aurora"] :is(.workspace-header, .picker-bar, .unity-scenes-header, .scene-materials-header),
+  :host([data-yofa-theme="aurora"]) :is(.page-header, .material-reference-heading, .reference-contents-heading, .reference-ui-detail-heading, .scene-subpage-header) {
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+}
+
+/* Shared page-header markers also apply inside module-owned shadow roots. */
+:host([data-yofa-theme="aurora"]) [data-page-header]:not(:where(.yofa-tab-row)) {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:host([data-yofa-theme="aurora"]) [data-page-header]:not(:where(.yofa-tab-row))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+html[data-yofa-theme="aurora"] .workspace-heading { flex: 1 1 auto; min-width: 0; }
+html[data-yofa-theme="aurora"] .workspace-heading [data-page-title] { flex: 1 1 auto; }
+html[data-yofa-theme="aurora"] .workspace-heading #workspaceCount { flex: none; }
+html[data-yofa-theme="aurora"] .workspace-header .asset-filter { flex: 0 1 180px; margin-left: 0; }
+html[data-yofa-theme="aurora"] .picker-bar[data-page-header] { display: flex; flex-wrap: nowrap; }
+html[data-yofa-theme="aurora"] .picker-bar[data-page-header] .atlas-page-title { flex: none; }
+html[data-yofa-theme="aurora"] .picker-bar .data-picker { display: flex; align-items: center; flex: 1 1 0; min-width: 0; gap: 6px; }
+html[data-yofa-theme="aurora"] .picker-bar .data-picker > span { flex: none; }
+html[data-yofa-theme="aurora"] .picker-bar .data-picker select { flex: 1 1 auto; min-width: 0; }
+html[data-yofa-theme="aurora"] body:has(#exampleSelect) .topbar .heading-copy { flex: 0 1 auto; min-width: 0; }
+html[data-yofa-theme="aurora"] body:has(#exampleSelect) .topbar [data-page-title] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-yofa-theme="aurora"] :is(.scene-materials-header, .scene-subpage-header)[data-page-header]:not(.yofa-tab-row),
+:host([data-yofa-theme="aurora"]) .scene-subpage-header[data-page-header]:not(.yofa-tab-row) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  height: var(--yofa-info-height, 48px);
+  min-height: var(--yofa-info-height, 48px);
+}
+html[data-yofa-theme="aurora"] .scene-documents-heading { display: flex; align-items: baseline; flex: 1 1 auto; min-width: 0; gap: 8px; }
+html[data-yofa-theme="aurora"] .scene-documents-kicker { display: inline; margin: 0; font-size: 12px; }
+html[data-yofa-theme="aurora"] :is(.scene-materials-header, .scene-subpage-header) [data-page-close],
+:host([data-yofa-theme="aurora"]) .scene-subpage-header [data-page-close] {
+  width: var(--yofa-control-height, 36px);
+  height: var(--yofa-control-height, 36px);
+  min-height: var(--yofa-control-height, 36px);
+  padding: 0;
+}
+:host([data-yofa-theme="aurora"]) .scene-subpage-header [data-page-title] {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 650 16px/22px system-ui, sans-serif;
+}
+html[data-yofa-theme="aurora"] [data-page-header] > [data-page-close] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--yofa-control-height, 36px);
+  height: var(--yofa-control-height, 36px);
+  min-height: var(--yofa-control-height, 36px);
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+html[data-yofa-theme="aurora"] .scene-map-checker-header[data-page-header] { position: relative; }
+html[data-yofa-theme="aurora"] .image-dialog [data-page-header] .material-id { order: 0; flex: 1 1 0; }
+html[data-yofa-theme="aurora"] .image-dialog [data-page-header] #closeImage { order: 1; margin-left: auto; }
+html[data-yofa-theme="aurora"] .image-dialog [data-page-header] { flex-wrap:nowrap; }
+html[data-yofa-theme="aurora"].ui-image-detail-route #yofa-parent-navigation { top:var(--yofa-info-padding,6px); }
+/* Retire module-specific 30/32px return pills in favor of the shared square. */
+:host([data-yofa-theme="aurora"]) [data-page-toolbar]:not(.yofa-tab-row) {
+  position: absolute;
+  height: auto;
+  min-height: var(--yofa-toolbar-height, 40px);
+  padding-block: var(--yofa-toolbar-padding, 2px);
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:host([data-yofa-theme="aurora"]) [data-page-toolbar]::before,
+:host([data-yofa-theme="aurora"]) [data-page-toolbar]::after {
+  content: none !important;
+  display: none !important;
+}
+:host([data-yofa-theme="aurora"]) [data-page-toolbar][hidden],
+:host([data-yofa-theme="aurora"]) [data-page-toolbar] [hidden] { display: none !important; }
+/* This stylesheet is also loaded inside planning shadow roots. */
+[data-page-toolbar]:not(.yofa-tab-row),
+[data-page-toolbar] [data-toolbar-content],
+[data-page-toolbar] [data-toolbar-actions] {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+[data-page-toolbar]::before, [data-page-toolbar]::after,
+[data-page-toolbar] [data-toolbar-content]::before, [data-page-toolbar] [data-toolbar-content]::after,
+[data-page-toolbar] [data-toolbar-actions]::before, [data-page-toolbar] [data-toolbar-actions]::after {
+  content: none !important;
+  display: none !important;
+}
+[data-page-toolbar], [data-page-toolbar] * { pointer-events: none !important; }
+[data-page-toolbar] :is(button, a, input, select, textarea, summary, label, [role="button"], [role="menu"], [role="listbox"], dialog) { pointer-events: auto !important; }
+html[data-yofa-theme="aurora"] .scene-subpage-header[data-page-toolbar]:not(.yofa-tab-row),
+:host([data-yofa-theme="aurora"]) .scene-subpage-header[data-page-toolbar]:not(.yofa-tab-row) { display:flex; height:auto; min-height:var(--yofa-toolbar-height, 40px); padding-block:var(--yofa-toolbar-padding, 2px); }
+html[data-yofa-theme="aurora"] .scene-materials-header[data-page-toolbar]:not(.yofa-tab-row) { display:flex; height:auto; min-height:var(--yofa-toolbar-height, 40px); padding-block:var(--yofa-toolbar-padding, 2px); }
+html[data-yofa-theme="aurora"] #sceneEditorToolbar #yofa-parent-navigation > a,
+html[data-yofa-theme="aurora"].ui-image-detail-route #yofa-parent-navigation > a {
+  width: var(--yofa-control-height, 36px);
+  height: var(--yofa-control-height, 36px);
+  min-height: var(--yofa-control-height, 36px);
+  padding: 0;
+  border-radius: 9px;
+}
+
+/* Transparent, borderless outer chrome row across light and shadow roots.
+   The page and canvas background remains visible through the bar while controls stay aligned and legible. */
+html[data-yofa-theme="aurora"] { --yofa-toolbar-height:48px; --yofa-toolbar-padding:6px; }
+html[data-yofa-theme="aurora"] [data-page-bar]:not(.yofa-tab-row),
+:host([data-yofa-theme="aurora"]) .page-header[data-page-toolbar]:not(.yofa-tab-row) {
+  display:flex !important;
+  align-items:center;
+  flex-wrap:nowrap;
+  box-sizing:border-box;
+  height:var(--yofa-toolbar-height,48px) !important;
+  min-height:var(--yofa-toolbar-height,48px) !important;
+  gap:8px !important;
+  margin:0;
+  padding:6px max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left)) !important;
+  isolation:isolate;
+  background:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+html[data-yofa-theme="aurora"] [data-page-bar]:not(.yofa-tab-row)::before,
+html[data-yofa-theme="aurora"] [data-page-bar]:not(.yofa-tab-row)::after,
+:host([data-yofa-theme="aurora"]) .page-header[data-page-toolbar]:not(.yofa-tab-row)::before,
+:host([data-yofa-theme="aurora"]) .page-header[data-page-toolbar]:not(.yofa-tab-row)::after {
+  content:none !important;
+  display:none !important;
+}
+html[data-yofa-theme="aurora"] [data-page-bar] :is(button,a,input,select,summary):not([hidden]):not([role="tab"]):not([data-toolbar-identity]):not(.brand-toggle),
+html[data-yofa-theme="aurora"] [data-page-bar] #yofa-parent-navigation > :is(button,a),
+html[data-yofa-theme="aurora"] #yofa-parent-navigation[data-page-bar] > :is(button,a),
+:host([data-yofa-theme="aurora"]) .page-header[data-page-toolbar] :is(button,a,input,select,summary):not([hidden]):not([data-toolbar-identity]) {
+  box-sizing:border-box;
+  height:var(--yofa-control-height,36px) !important;
+  min-height:var(--yofa-control-height,36px) !important;
+  padding:0 10px !important;
+  border:1px solid var(--glass-border,rgba(220,232,255,.18)) !important;
+  border-radius:8px !important;
+  background:var(--glass-surface,rgba(19,23,31,.66)) !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:blur(12px) saturate(140%) !important;
+  backdrop-filter:blur(12px) saturate(140%) !important;
+  color:var(--glass-text,#eef4f8);
+  font:600 13px/20px system-ui,sans-serif !important;
+  white-space:nowrap;
+}
+html[data-yofa-theme="aurora"] [data-page-bar] :is(button,a,summary):not([data-toolbar-identity]):not(.brand-toggle):hover,
+:host([data-yofa-theme="aurora"]) .page-header[data-page-toolbar] :is(button,a,summary):not([data-toolbar-identity]):hover { background:var(--glass-hover,rgba(255,255,255,.13)) !important; }
+html[data-yofa-theme="aurora"] [data-page-bar] > :is(button,a)[data-toolbar-identity],
+:host([data-yofa-theme="aurora"]) .page-header[data-page-toolbar] :is(button,a)[data-toolbar-identity] {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  flex:0 1 auto;
+  min-width:0;
+  max-width:min(100%,880px);
+  height:var(--yofa-control-height,36px) !important;
+  min-height:var(--yofa-control-height,36px) !important;
+  margin:0 auto 0 0;
+  padding:0 10px !important;
+  border:1px solid transparent !important;
+  border-radius:8px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  color:var(--glass-text,#eef4f8);
+  font:600 14px/20px system-ui,sans-serif !important;
+  text-align:left;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-shadow:0 1px 4px rgba(0,0,0,.55);
+}
+html[data-yofa-theme="aurora"][data-theme="light"] [data-page-bar] > :is(button,a)[data-toolbar-identity],
+:host([data-yofa-theme="aurora"][data-theme="light"]) .page-header[data-page-toolbar] :is(button,a)[data-toolbar-identity] {
+  text-shadow:none;
+}
+html[data-yofa-theme="aurora"] [data-page-bar] > :is(button,a)[data-toolbar-identity]:hover,
+:host([data-yofa-theme="aurora"]) .page-header[data-page-toolbar] :is(button,a)[data-toolbar-identity]:hover {
+  border-color:var(--glass-border,rgba(220,232,255,.18)) !important;
+  background:var(--glass-surface,rgba(19,23,31,.66)) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(140%) !important;
+  backdrop-filter:blur(12px) saturate(140%) !important;
+}
+html[data-yofa-theme="aurora"] [data-page-bar] #yofa-parent-navigation { gap:8px; max-width:none; }
+html[data-yofa-theme="aurora"] [data-page-bar] #yofa-parent-navigation > a,
+html[data-yofa-theme="aurora"] #yofa-parent-navigation[data-page-bar] > a { width:var(--yofa-control-height,36px); padding:0 !important; }
+html[data-yofa-theme="aurora"] [data-page-bar] #yofa-global-sync { min-width:82px; }
+html[data-yofa-theme="aurora"] #yofa-parent-navigation[data-page-bar] {
+  inset:0 0 auto;
+  width:100%;
+  max-width:none;
+  justify-content:flex-end;
+}
+html[data-yofa-theme="aurora"] .library-home [data-page-bar] { position:relative; padding-inline:0 !important; }
+html[data-yofa-theme="aurora"] .library-home [data-page-bar] .site-actions { gap:12px; }
+#yofa-global-sync-panel { top:calc(var(--yofa-toolbar-height,48px) + 8px); }
+@media (max-width:620px) {
+  html[data-yofa-theme="aurora"] [data-page-bar]:not(.yofa-tab-row),
+  :host([data-yofa-theme="aurora"]) .page-header[data-page-toolbar]:not(.yofa-tab-row) { gap:6px !important; padding-inline:8px !important; }
+  html[data-yofa-theme="aurora"] .library-home [data-page-bar] { padding-inline:0 !important; }
+  html[data-yofa-theme="aurora"] [data-page-bar] #yofa-parent-navigation { gap:6px; }
+}
+
+html[data-yofa-theme="aurora"] [data-page-toolbar]:has(> .workspace-page-title:not([hidden])),
+:host([data-yofa-theme="aurora"]) .page-header[data-page-toolbar]:has(> .workspace-page-title:not([hidden])) {
+  --yofa-toolbar-height: 48px;
+  height: var(--yofa-toolbar-height) !important;
+  min-height: var(--yofa-toolbar-height) !important;
+  justify-content: flex-start !important;
+  padding-block: 6px !important;
+}
+html[data-yofa-theme="aurora"] .tasks-shell { padding-top: 0; }
+html[data-yofa-theme="aurora"] .tasks-shell > .tasks-toolbar[data-page-toolbar] { margin: 0 -24px 8px; }
+@media (max-width: 700px) {
+  html[data-yofa-theme="aurora"] .tasks-shell > .tasks-toolbar[data-page-toolbar] { margin-inline: -12px; }
+}
+
+/* Material embeds share their outer page bar; no second chrome layer above it. */
+:host([data-file-workspace="ui"]) .page-header[data-page-toolbar][data-page-header] { display:none !important; }
+html[data-yofa-theme="aurora"] body:has(#planningRoot[data-planning-mounted="true"]) #yofa-parent-navigation[data-page-bar] { border:0 !important; box-shadow:none !important; }
+html[data-yofa-theme="aurora"] body:has(#planningRoot[data-planning-mounted="true"]) #yofa-parent-navigation[data-page-bar]::before { content:none !important; display:none !important; }
+
+html[data-yofa-theme="aurora"] [data-page-bar][hidden],
+:host([data-yofa-theme="aurora"]) .page-header[data-page-toolbar][hidden] { display:none !important; }

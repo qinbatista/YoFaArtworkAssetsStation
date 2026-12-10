@@ -1,0 +1,71 @@
+.material-folder-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,144px));justify-content:center;align-content:start;gap:8px;padding:var(--yofa-toolbar-height,40px) 12px 12px;overflow:auto;min-height:0;flex:1;touch-action:pinch-zoom;}
+.material-folder {box-sizing:border-box;display:flex;flex-direction:column;min-width:0;height:134px;align-self:start;position:relative;overflow:hidden;border:1px solid transparent;border-radius:0;background:transparent;color:#edf4f9;text-decoration:none;cursor:pointer;user-select:none;touch-action:pinch-zoom;}
+.material-folder:hover,.material-folder:focus-visible {background:transparent;}
+.material-system-folder {border-color:#8795a5;border-radius:8px;}
+.material-folder.material-folder-completed {border-color:#48d597;border-radius:8px;}
+#materialFolderMenu [data-folder-action="completed"][aria-checked="true"] {color:#48d597;}
+.material-folder:focus-visible {outline:2px solid #83cfff;outline-offset:2px;}
+.material-folder.material-folder-selected {border:1px solid #83cfff;border-radius:8px;background:#83cfff12;}
+.material-folder-group-cover .material-album-empty {color:#f3d387;}
+.material-folder-cover {position:relative;flex:none;align-self:center;width:112px;height:84px;margin:10px 0 2px;isolation:isolate;}
+.material-album-empty {position:absolute;inset:0;display:grid;place-items:center;color:#8fa9bc;}
+.material-folder-cover:has(.page-current:not(.page-failed)) .material-album-empty {display:none;}
+.material-scene-folder-cover:not(:has(.page-current.page-ready)) .material-album-empty {display:grid;}
+.material-scene-folder-cover .material-file-page:not(.page-ready) > img {visibility:hidden;}
+.material-album-empty svg {width:42px;height:42px;}
+.material-folder-page {position:absolute;inset:8px 10px;width:calc(100% - 20px);height:calc(100% - 16px);object-fit:contain;border:0;border-radius:0;background:transparent;box-shadow:none;opacity:1;pointer-events:none;transition:transform .2s ease;}
+.material-folder-page[data-stack-depth="2"] {z-index:2;transform:translate(-8px,-3px) rotate(-11deg);}
+.material-folder-page[data-stack-depth="1"] {z-index:3;transform:translate(7px,4px) rotate(7deg);}
+.material-folder.previewing .material-folder-page[data-stack-depth="2"] {transform:translate(-12px,-4px) rotate(-12deg);}
+.material-folder.previewing .material-folder-page[data-stack-depth="1"] {transform:translate(10px,3px) rotate(9deg);}
+.material-folder-page.page-current {z-index:5;transform:none;pointer-events:auto;}
+.material-folder-page.page-failed {visibility:hidden;}
+.material-folder-count {position:absolute;bottom:4px;left:4px;z-index:6;padding:1px 5px;border:1px solid #8aa0b266;border-radius:4px;background:#101923e8;color:#edf4f9;font-size:12px;line-height:18px;white-space:nowrap;pointer-events:none;}
+.material-video-page {background:transparent;overflow:hidden;}
+.material-video-page video {position:absolute;top:50%;left:50%;display:block;width:auto;max-width:100%;height:100%;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;}
+.material-video-indicator {position:absolute;right:5px;bottom:5px;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#101923db;color:#eef7ff;font-size:11px;line-height:1;}
+.material-video-placeholder {display:grid;place-items:center;color:#a9c4d8;}
+.material-file-page > .material-file-preview,.material-file-page > .document-preview {position:absolute;inset:0;width:100%;height:100%;background:transparent;}
+.material-file-preview > img {display:block;width:100%;height:100%;object-fit:contain;}
+.material-file-page .document-page-strip {padding:0;}
+.material-folder-caption {box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:0;height:36px;margin-top:auto;padding:0 6px 4px;line-height:16px;text-align:center;}
+.material-folder-caption strong {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-width:0;max-height:32px;overflow:hidden;overflow-wrap:anywhere;font-size:13px;font-weight:500;white-space:normal;text-wrap:balance;}
+.material-folder.sort-shifting {transition:transform .16s ease;}
+.material-folder.sorting {border:1px dashed #7dc6ff;background:#7dc6ff12;}
+.material-folder.sorting > * {opacity:0;}
+.material-drag-preview {position:fixed;z-index:10000;pointer-events:none;transform:rotate(-3deg) scale(1.04);box-shadow:0 12px 26px #0007;opacity:.96;animation:material-drag-wiggle .22s ease-in-out infinite alternate;outline:2px solid #83cfff;}
+@keyframes material-drag-wiggle {from {transform:rotate(-2deg) scale(1.04);}to {transform:rotate(2deg) scale(1.04);}}
+.material-order-error {margin:0;padding:8px 16px;color:#ffbcad;font-size:13px;}
+.material-order-error:empty {display:none;}
+@media(prefers-reduced-motion:reduce){.material-folder-page,.material-folder.sort-shifting {transition:none;}}
+@media(prefers-reduced-motion:reduce){.material-drag-preview {animation:none;}}
+.material-folder-grid:focus, .material-folder-grid:focus-visible {outline:none;}
+.material-folder-dialog {width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:18px;}
+.material-folder-dialog h2 {font-size:16px;}
+.material-folder-dialog form {min-width:0;}
+.material-folder-dialog input {display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:6px;padding:8px 10px;border:1px solid #687b8e;border-radius:6px;background:#101923;font:inherit;}
+.material-folder-error {min-height:0;color:#ffbcad;font-size:13px;margin:8px 0;overflow-wrap:anywhere;}
+.material-folder-error:empty {display:none;}
+.material-archived-folders {display:grid;gap:8px;max-height:50vh;overflow:auto;margin:12px 0;padding:0;list-style:none;}
+.material-archived-folders:empty {display:none;}
+.material-archived-folders li {display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.material-archived-folders span {min-width:0;overflow-wrap:anywhere;}
+.material-archived-folders button {flex:none;}
+.material-archive-message {margin:8px 0;color:#c6dce9;overflow-wrap:anywhere;}
+.material-archive-message:empty {display:none;}
+.material-archive-message[data-error] {color:#ffbcad;}
+@media(max-width:620px) {.material-folder-grid {padding:var(--yofa-toolbar-height,40px) 8px 8px;}}
+
+.material-file-page > .material-file-image {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.material-file-page > .material-file-image:not([src]) {visibility:hidden;}
+.material-folder-meta {position:absolute;left:4px;right:4px;bottom:4px;z-index:8;display:flex;align-items:center;gap:4px;pointer-events:none;}
+.material-folder-meta > .material-folder-count {position:static;flex:none;}
+.material-folder .material-folder-meta .material-folder-status {min-width:0;max-width:100%;font-size:11px;line-height:18px;}
+.material-folder .material-folder-meta .material-folder-status > .node-file-sync {box-sizing:border-box;position:static;display:flex;gap:3px;align-items:center;max-width:100%;height:22px;min-height:22px;margin:0;padding:1px 4px;border:1px solid #8aa0b266;border-radius:4px;background:#101923e8;color:#dcebf6;font-size:11px;line-height:18px;pointer-events:auto;}
+.material-folder .material-folder-meta .material-folder-status .node-file-sync-icon {display:inline-block;flex:none;width:13px;height:18px;text-align:center;font-size:14px;line-height:18px;}
+.material-folder .material-folder-meta .material-folder-status .node-file-sync-copy {min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;line-height:18px;}
+.material-folder .material-folder-meta .material-folder-status > .yofa-file-transfers {position:static;max-width:100%;padding:0;pointer-events:auto;font-size:10px;line-height:16px;}
+.material-folder .material-folder-meta .material-folder-status .yofa-file-transfer {box-sizing:border-box;min-height:22px;padding:1px 4px;gap:3px;border:1px solid #8aa0b266;border-radius:4px;}
+.material-folder .material-folder-meta .material-folder-status .yofa-file-transfer-label {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.material-folder .material-folder-meta .material-folder-status .yofa-file-transfer-ring {width:12px;height:12px;}
+.material-folder .material-folder-meta .material-folder-status:has(.yofa-file-transfers) > .node-file-sync:is([data-state="synced"],[data-state="remote-ready"],[data-state="size"]) {display:none;}

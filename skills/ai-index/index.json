@@ -51,6 +51,8 @@
       "sources": [
         "station/server.py",
         "bin/artwork_station.py",
+        "README.md",
+        "website/board.js",
         "website/index.html",
         "website/station.css",
         "website/station.js"
@@ -69,6 +71,13 @@
           "symbol": "showDialog",
           "anchor": "function showDialog(title, ...children) {",
           "summary": "Render material, atlas and alignment details from the content available for the current view."
+        },
+        {
+          "id": "mount-board",
+          "file": "website/board.js",
+          "symbol": "mountBoard",
+          "anchor": "export function mountBoard(host, cards, camera, actions) {",
+          "summary": "Bind the source canvas styles to local materials, navigation, and placement."
         }
       ],
       "dependencies": [
@@ -79,6 +88,10 @@
         {
           "module": "splitting",
           "reason": "Write and read actual split output."
+        },
+        {
+          "module": "alignment",
+          "reason": "Load the source presentation and effective local rules."
         }
       ]
     },
@@ -115,7 +128,9 @@
       "document": "skills/ai-index/alignment.md",
       "sources": [
         "station/alignment.py",
-        "station/yofa-contract.json"
+        "station/presentation.py",
+        "station/yofa-contract.json",
+        "website/yofa"
       ],
       "code_targets": [
         {
@@ -124,6 +139,13 @@
           "symbol": "read_upstream",
           "anchor": "def read_upstream(root):",
           "summary": "Read the whitelisted upstream source contract as data."
+        },
+        {
+          "id": "presentation-file",
+          "file": "station/presentation.py",
+          "symbol": "presentation_file",
+          "anchor": "def presentation_file(route, alignment):",
+          "summary": "Serve original allowlisted CSS from the linked checkout or the offline bundle."
         }
       ],
       "dependencies": []

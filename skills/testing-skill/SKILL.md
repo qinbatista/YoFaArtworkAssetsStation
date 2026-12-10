@@ -12,8 +12,9 @@ Run focused checks using the launch interpreter. Set `STATION_TEST_ROOT` to an e
 | Inspect live local HTTP upload, version retention, classification, placement and atlas export | 2 | [test_station.py](tests/test_station.py) | `python -B -m unittest discover -s skills/testing-skill/tests` |
 | Reopen delivered PNG and PSD files, verify source binding and compare native layers | 2 | [test_station.py](tests/test_station.py) | Same runner |
 | Exercise current upstream rules and isolated standalone fallback | 2 | [test_station.py](tests/test_station.py) | Same runner and `bin/artwork_station.py align` |
+| Verify the original presentation bundle and live stylesheet refresh | 2 | [test_station.py](tests/test_station.py) | Same runner |
 | Confirm rendered library and split editor interactions | 2 | Built-in browser and the affected site | Start `serve` using an isolated `--library` |
 
-Use the supported Simplified Chinese UI at desktop and narrow widths. Exercise real file intake and local persistence before declaring acceptance. Keep fixtures, browser captures, dependency test caches and receipts in the test run. Leave the user's local library outside verification writes.
+Use the supported Simplified Chinese UI at desktop and narrow widths. Compare the game entry, folder cards, canvas, and preview with the matching source page. Exercise real file intake, classification, canvas movement, and local persistence before declaring acceptance. Keep fixtures, browser captures, dependency test caches and receipts in the test run. Leave the user's local library outside verification writes.
 
 Include a fresh atlas detail with no split history and the alignment dialog when its optional guidance section is absent.

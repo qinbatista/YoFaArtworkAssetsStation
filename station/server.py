@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, quote, urlsplit
 
 from .alignment import PROJECT
 from .library import LibraryError, ROOT_FOLDER, identifier
+from .presentation import WORKSPACES, presentation_file
 from .splitting import open_pixels, split_scope
 
 
@@ -19,9 +20,11 @@ STATIC = {
     "/ui": "index.html",
     "/station.css": "station.css",
     "/station.js": "station.js",
+    "/board.js": "board.js",
 }
 GUIDES = {"assets-management", "asset-atlas-split", "ui-split", "ui-collection-split"}
 MATERIAL_ROUTE = re.compile(r"/api/materials/([a-f0-9]{32})(?:/(preview|original))?")
+FOLDER_ROUTE = re.compile(r"/api/folders/([a-f0-9]{32})")
 ATLAS_ROUTE = re.compile(r"/api/atlases/([a-f0-9]{32})")
 SPLIT_FILE = re.compile(
     r"/api/split-files/([a-f0-9]{32})/(manifest\.json|[a-f0-9]{32}-[a-f0-9]{32}\.psd|components/[a-f0-9]{64}\.png)"
@@ -135,9 +138,19 @@ class StationHandler(BaseHTTPRequestHandler):
             filename = STATIC[path]
             content_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
             return self.send_file(PROJECT / "website" / filename, f"{content_type}; charset=utf-8")
+        presentation = presentation_file(path, self.server.alignment)
+        if presentation:
+            media_type = "text/css" if presentation.suffix == ".css" else "text/javascript"
+            return self.send_file(presentation, f"{media_type}; charset=utf-8")
         if path == "/api/library":
             state = self.library.catalog()
-            return self.send_json({**state, "alignment": self.server.alignment.current()})
+            return self.send_json({
+                **state, "alignment": self.server.alignment.current(),
+                "workspaces": [
+                    {"game": slug, "name": name, "folder": f"workspace-{slug}"}
+                    for slug, name in WORKSPACES.items()
+                ],
+            })
         if path == "/api/inspect":
             scope = query.get("id")
             result = self.library.source_scope(scope, query.get("version"))
@@ -185,9 +198,19 @@ class StationHandler(BaseHTTPRequestHandler):
             )
             return self.send_json(item, 201)
         body = self.json_body()
+        if path == "/api/workspaces":
+            slug = body.get("game")
+            if not isinstance(slug, str) or slug not in WORKSPACES:
+                raise LibraryError("找不到游戏素材工作区")
+            folder = self.library.ensure_workspace(slug, WORKSPACES[slug])
+            return self.send_json({"id": folder})
         if path == "/api/folders":
             folder = self.library.create_folder(body.get("name"), body.get("parent", ROOT_FOLDER))
             return self.send_json({"id": folder}, 201)
+        folder = FOLDER_ROUTE.fullmatch(path)
+        if folder:
+            self.library.rename_folder(folder[1], body.get("name"))
+            return self.send_json({"id": folder[1]})
         material = MATERIAL_ROUTE.fullmatch(path)
         if material and material[2] is None:
             item = self.library.update_material(

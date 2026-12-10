@@ -1,0 +1,126 @@
+/* Shared presentation only: owners retain tab selection, content and keyboard behavior. */
+.yofa-tab-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 40px;
+  gap: 0;
+  margin-bottom: 0 !important;
+  padding-block: 0 !important;
+  background-color: var(--yofa-tab-bar-bg, #181a1e) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.yofa-tab-list {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap !important;
+  min-width: 0;
+  min-height: 40px;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.yofa-tab-list.yofa-tab-row { background-color: var(--yofa-tab-bar-bg, #181a1e) !important; }
+.yofa-tab-list > :is(button, [role="tab"]) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  height: 40px;
+  margin: 0 !important;
+  padding: 0 12px;
+  border: 0 !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--yofa-tab-muted, #bbc1cc) !important;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transform: none !important;
+}
+.yofa-tab-list > :is([aria-selected="true"], [aria-pressed="true"], .active, .selected) {
+  background: var(--yofa-tab-panel-surface, var(--yofa-tab-surface, var(--yofa-tab-content-bg, #25282e))) !important;
+  color: var(--yofa-tab-ink, #f0f2f7) !important;
+}
+.yofa-tab-list > :is(button, [role="tab"]):focus-visible,
+.yofa-tab-row :is([data-page-close], .yofa-tab-close):focus-visible {
+  outline: 2px solid var(--yofa-tab-accent, #b7d8ff) !important;
+  outline-offset: -3px !important;
+}
+.yofa-tab-list > :is(button, [role="tab"]):disabled { cursor: default; opacity: .6; }
+.yofa-tab-row :is([data-page-close], .yofa-tab-close),
+.yofa-tab-row #yofa-parent-navigation > a {
+  align-self: center;
+  flex: none;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--yofa-tab-ink, #f0f2f7) !important;
+}
+.yofa-tab-panel {
+  min-width: 0;
+  margin-top: 0 !important;
+  border-top: 0 !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  background-color: var(--yofa-tab-panel-surface, var(--yofa-tab-surface, var(--yofa-tab-content-bg, #25282e))) !important;
+}
+.yofa-tab-row[hidden], .yofa-tab-list[hidden], .yofa-tab-panel[hidden] { display: none !important; }
+
+/* The hosted immutable Map Checker export receives the same rule without changing its bytes. */
+html[data-yofa-theme="aurora"] .map-workspace-header {
+  background: var(--yofa-tab-bar-bg, #181a1e) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-yofa-theme="aurora"] .map-workspace-header .map-tabs {
+  align-self: stretch;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-yofa-theme="aurora"] .map-workspace-header .map-tab {
+  min-height: 40px;
+  border: 0 !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-yofa-theme="aurora"] .map-workspace-header .map-tab.selected,
+html[data-yofa-theme="aurora"] .map-workspace-body,
+html[data-yofa-theme="aurora"] .map-workspace-body :is(.base-inspector, .map-inspector) {
+  border-top: 0 !important;
+  background-color: var(--yofa-tab-panel-surface, var(--yofa-tab-surface, var(--yofa-tab-content-bg, #25282e))) !important;
+}
+html[data-yofa-theme="aurora"] .map-workspace-body { padding-top: 0; }
+html[data-yofa-theme="aurora"] .map-workspace-header .map-tab:focus-visible { outline-offset: -3px !important; }
+html[data-yofa-theme="aurora"] .map-workspace::after { box-shadow: none !important; }
