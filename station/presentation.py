@@ -3,12 +3,6 @@
 from .alignment import PROJECT
 
 
-WORKSPACES = {
-    "spritetamer": "训灵师",
-    "gold-rush": "淘金热",
-    "bullet-time": "子弹时间",
-}
-
 STYLES = {
     **{f"/shared/{name}.css": f"shared/{name}.css" for name in (
         "glass", "glass-home", "glass-workspaces", "glass-tools", "tabs",

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>游戏素材 · YoFaArtworkAssetsStation</title>
+  <title>素材 · YoFaArtworkAssetsStation</title>
   <link rel="stylesheet" href="/ui/styles.css">
   <link rel="stylesheet" href="/ui/detail.css">
   <link rel="stylesheet" href="/ui/materials.css">
   <link rel="stylesheet" href="/library-home/navigation.css">
   <link rel="stylesheet" href="/library-home/global-sync.css">
-  <link id="yofa-glass-theme" rel="stylesheet" href="/shared/glass.css">
+  <link id="yofa-glass-theme" rel="stylesheet" href="/shared/glass.css?v=transparent-bar-20261124">
   <link rel="stylesheet" href="/station.css">
   <script src="/shared/glass-theme.js" defer></script>
   <script src="/station.js" type="module"></script>
@@ -23,13 +23,12 @@
         <button id="yofa-global-sync" type="button" data-indicator="pending" aria-haspopup="dialog" aria-expanded="false" aria-controls="yofa-global-sync-panel">
           <span class="global-sync-indicator-dot" aria-hidden="true"></span><span>同步</span>
         </button>
-        <a id="parent-link" href="/ui" aria-label="返回上一级" title="返回上一级">
+        <a id="parent-link" href="/ui" aria-label="返回上一级" title="返回上一级" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 6-6 6 6 6M5 12h14"/></svg>
         </a>
       </nav>
     </header>
     <p id="notice" class="page-status" role="status" aria-live="polite" hidden></p>
-    <section id="gameGrid" class="game-grid" aria-label="游戏项目" hidden></section>
     <div id="workspaceStage" class="workspace-stage" hidden>
       <section id="folderGrid" class="material-folder-grid" aria-label="素材文件夹" tabindex="0" hidden></section>
       <div id="workspaceCanvas" class="workspace-canvas" aria-label="素材工作区" hidden></div>

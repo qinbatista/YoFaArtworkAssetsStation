@@ -15,6 +15,6 @@ Run focused checks using the launch interpreter. Set `STATION_TEST_ROOT` to an e
 | Verify the original presentation bundle and live stylesheet refresh | 2 | [test_station.py](tests/test_station.py) | Same runner |
 | Confirm rendered library and split editor interactions | 2 | Built-in browser and the affected site | Start `serve` using an isolated `--library` |
 
-Use the supported Simplified Chinese UI at desktop and narrow widths. Compare the game entry, folder cards, canvas, and preview with the matching source page. Exercise real file intake, classification, canvas movement, and local persistence before declaring acceptance. Keep fixtures, browser captures, dependency test caches and receipts in the test run. Leave the user's local library outside verification writes.
+Use the supported Simplified Chinese UI at desktop and narrow widths. Open the collection directly and exercise opening a folder, returning to the collection, and real file intake. Compare the folder cards, canvas, and preview with the matching original source view. Keep fixtures, browser captures, dependency test caches and receipts in the test run. Leave the user's local library outside verification writes.
 
 Include a fresh atlas detail with no split history and the alignment dialog when its optional guidance section is absent.

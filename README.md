@@ -1,6 +1,6 @@
 # YoFaArtworkAssetsStation
 
-A lightweight local edition of the YoFaAssets Materials page. It uses the original game cards, folder covers, canvas, and image preview styles. Save original files, build material and UI atlases, and split artwork into reusable files.
+A lightweight local edition of the YoFaAssets material collection. The homepage opens directly at the original-style folder grid. Save original files, arrange them on the canvas, preview versions, and split material and UI atlases.
 
 ## Start
 
@@ -22,11 +22,11 @@ py -3 -m venv .venv
 .venv\Scripts\python.exe -B bin\artwork_station.py serve
 ```
 
-Open [the local material library](http://127.0.0.1:9011/ui). Use `serve --port 9012` if the default port is occupied. The service listens on the loopback interface. Direct links can include the game and folder.
+Open [the local material library](http://127.0.0.1:9011/ui). Use `serve --port 9012` if the default port is occupied. The service listens on the loopback interface. Use a folder's URL to reopen it directly.
 
 ## Manage artwork
 
-- Open a game and right-click the folder area to create a folder. Right-click a folder card to rename it. Libraries created before the game view appear under **本地素材**.
+- Create folders directly in the collection. Use **新建文件夹** in the empty collection or in the folder-area menu. Right-click a folder card to rename it.
 - Use the picker, drag and drop, or paste from the clipboard to add files. The library keeps original bytes and filenames, including files without a preview.
 - Click a card to view the original and its versions. Right-click for **素材属性 / 添加版本** to rename, move, or add a retained version. Use **标记为 UI 图集** on a UI source image.
 - Drag one card onto another to group them. For a larger group, Ctrl-click or Command-click cards in the same folder and use **归类所选素材**. A group of explicitly UI-marked images becomes a UI atlas. All other groups become material atlases. Each atlas keeps the selected versions and member order.

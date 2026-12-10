@@ -1,10 +1,11 @@
 import { mountBoard } from "/board.js";
 
 const $ = (id) => document.getElementById(id);
-const LOCAL = { game: "local", name: "本地素材", folder: "root" };
+const ROOT_FOLDER = "root";
+const LEGACY_FOLDER_PREFIX = "workspace-";
 const state = {
-  workspaces: [], folders: [], materials: [], atlases: [], alignment: {}, selected: new Set(),
-  game: "", folder: "root", from: null, filter: "", search: "", camera: {x: 0, y: 0, scale: 1},
+  folders: [], materials: [], atlases: [], alignment: {}, selected: new Set(),
+  folder: ROOT_FOLDER, filter: "", search: "", camera: {x: 0, y: 0, scale: 1},
 };
 
 function element(tag, attrs = {}, ...children) {
@@ -133,17 +134,12 @@ function folderTrail(folder) {
   return result;
 }
 
-function route(game = state.game, folder = "", options = {}) {
+function route(folder = state.folder, options = {}) {
   const query = new URLSearchParams();
-  if (game) query.set("game", game);
-  if (folder) query.set("folder", folder);
+  if (folder !== ROOT_FOLDER) query.set("folder", folder);
   if (options.board) query.set("board", "1");
   if (options.filter) query.set("view", options.filter);
   return "/ui" + (query.size ? "?" + query : "");
-}
-
-function workspaceFor(game) {
-  return game === LOCAL.game ? LOCAL : state.workspaces.find((entry) => entry.game === game);
 }
 
 function routeLink(node, url) {
@@ -173,20 +169,15 @@ function atlasesIn(folder) {
   return state.atlases.filter((atlas) => atlas.folder === folder);
 }
 
-function foldersIn(parent) {
-  const projectFolders = new Set(state.workspaces.map((entry) => entry.folder));
-  return state.folders.filter((folder) => folder.parent === parent && !projectFolders.has(folder.id));
+function isVisibleFolder(folder) {
+  return !folder.id.startsWith(LEGACY_FOLDER_PREFIX)
+    || state.folders.some((entry) => entry.parent === folder.id)
+    || state.materials.some((item) => item.folder === folder.id)
+    || state.atlases.some((item) => item.folder === folder.id);
 }
 
-function gameCards() {
-  const games = [...state.workspaces];
-  if (foldersIn("root").length || materialsIn("root").length || atlasesIn("root").length) games.push(LOCAL);
-  return games.map((workspace) => {
-    const card = element("a", { class: "game-card" },
-      element("span", { class: "game-cover" }, element("span", {}, "▦")),
-      element("span", { class: "game-copy" }, element("strong", {}, workspace.name), element("span", {}, "素材文件夹")));
-    return routeLink(card, route(workspace.game));
-  });
+function foldersIn(parent) {
+  return state.folders.filter((folder) => folder.parent === parent && isVisibleFolder(folder));
 }
 
 function folderCard(folder, url, own = false) {
@@ -208,7 +199,7 @@ function folderCard(folder, url, own = false) {
   if (contents.length) cover.append(element("span", { class: "material-folder-count" }, String(contents.length)));
   const title = own ? "本层素材" : folder.name;
   return routeLink(element("a", { class: "material-folder", "aria-label": title, draggable: "false",
-    "data-folder": own ? undefined : folder.id }, cover,
+    "data-folder": own || folder.id.startsWith(LEGACY_FOLDER_PREFIX) ? undefined : folder.id }, cover,
     element("span", { class: "material-folder-caption" }, element("strong", {}, title))), url);
 }
 
@@ -323,39 +314,33 @@ function emptyState(title, description, actions) {
 
 function draw(revealAtlas) {
   const query = new URLSearchParams(location.search);
-  const scope = workspaceFor(state.game);
   const folder = state.folders.find((item) => item.id === state.folder);
   paintAlignment();
   $("emptyState").hidden = true;
-  $("gameGrid").hidden = Boolean(scope);
-  $("workspaceStage").hidden = !scope;
+  $("workspaceStage").hidden = false;
   $("folderGrid").hidden = true;
   $("workspaceCanvas").hidden = true;
   $("materialFolderId").hidden = true;
-  if (!scope) {
-    $("gameGrid").replaceChildren(...gameCards());
-    $("parent-link").href = "/ui";
-    return;
-  }
   const direct = materialsIn(state.folder);
   const atlases = atlasesIn(state.folder);
   const children = foldersIn(state.folder);
-  const atProject = state.folder === scope.folder;
-  const boardRequested = Boolean(query.get("board") || query.get("view"));
-  const isBoard = boardRequested || (!atProject && children.length === 0);
-  $("parent-link").href = atProject ? route("") : route(scope.game, folder?.parent === scope.folder ? "" : folder?.parent);
+  const atRoot = state.folder === ROOT_FOLDER;
+  const isBoard = query.has("board") || Boolean(state.filter) || (!atRoot && children.length === 0);
+  const returnToFolder = isBoard && (atRoot || children.length || state.filter);
+  $("parent-link").hidden = atRoot && !isBoard;
+  $("parent-link").href = route(returnToFolder ? state.folder : folder.parent || ROOT_FOLDER);
   if (!isBoard) {
     $("folderGrid").hidden = false;
-    const cards = children.map((child) => folderCard(child, route(scope.game, child.id)));
-    if (direct.length || atlases.length) cards.unshift(folderCard(folder, route(scope.game, folder.id, { board: true }), true));
+    const cards = children.map((child) => folderCard(child, route(child.id)));
+    if (direct.length || atlases.length) cards.unshift(folderCard(folder, route(folder.id, { board: true }), true));
     $("folderGrid").replaceChildren(...cards);
-    if (!cards.length) emptyState("暂无素材文件夹", "右键或选择下方操作开始", [
+    if (!cards.length) emptyState("暂无素材", "把本地文件拖到这里，或从本机选择。", [
       button("新建文件夹", () => createFolder()),
       button("导入素材", () => $("file-picker").click()),
     ]);
     return;
   }
-  $("materialFolderId").textContent = (atProject ? scope.name : folder.name) + " · " + folderIdentity();
+  $("materialFolderId").textContent = (folder.name || "本层素材") + " · " + folderIdentity();
   $("materialFolderId").title = $("materialFolderId").textContent + " · 点击复制素材文件夹 ID";
   $("materialFolderId").hidden = false;
   $("workspaceCanvas").hidden = false;
@@ -364,31 +349,21 @@ function draw(revealAtlas) {
 }
 
 async function refresh(revealAtlas) {
-  const query = new URLSearchParams(location.search);
-  const requested = query.get("game") || (query.has("view") || query.has("folder") ? LOCAL.game : "");
   Object.assign(state, await request("/api/library"));
-  const scope = workspaceFor(requested);
-  state.game = scope?.game || "";
-  if (scope && !state.folders.some((entry) => entry.id === scope.folder)) {
-    await request("/api/workspaces", { game: scope.game });
-    Object.assign(state, await request("/api/library"));
-  }
-  const folder = query.get("folder");
-  state.folder = scope && folderTrail(folder).some((entry) => entry.id === scope.folder)
-    ? folder : scope?.folder || "root";
-  if (scope?.game === LOCAL.game && folderTrail(state.folder).some((entry) => workspaceForFolder(entry.id))) {
-    state.folder = LOCAL.folder;
-  }
+  const query = new URLSearchParams(location.search);
+  const legacyGame = query.get("game");
+  const requested = query.get("folder") || (legacyGame ? LEGACY_FOLDER_PREFIX + legacyGame : ROOT_FOLDER);
+  const folder = state.folders.find((entry) => entry.id === requested && isVisibleFolder(entry));
+  state.folder = folder?.id || ROOT_FOLDER;
   state.filter = ["resource", "ui"].includes(query.get("view")) ? query.get("view") : "";
+  if (query.has("game")) {
+    history.replaceState(null, "", route(state.folder, { board: query.has("board"), filter: state.filter }));
+  }
   draw(revealAtlas);
 }
 
-function workspaceForFolder(id) {
-  return state.workspaces.find((workspace) => workspace.folder === id);
-}
-
 function folderIdentity() {
-  return "material-folder:" + state.game + ":" + state.folder;
+  return "material-folder:local:" + state.folder;
 }
 
 async function copyIdentity(id) {
@@ -397,11 +372,11 @@ async function copyIdentity(id) {
 }
 
 function createFolder() {
+  const parent = state.folder;
   formDialog("新建文件夹", "文件夹名称", async (name) => {
-    await request("/api/folders", { name, parent: state.folder });
+    await request("/api/folders", { name, parent });
     $("dialog").close();
-    if (state.folder === workspaceFor(state.game)?.folder) await navigate(route(state.game));
-    else await refresh();
+    await navigate(route(parent));
   }, "创建");
 }
 
@@ -451,22 +426,25 @@ function openMenu(event, card, folder) {
     add("查看图集", () => viewAtlas(atlas.id));
     add("拆分图集", () => splitEditor(atlas.id));
     add("放置原文件", () => showPlacement(atlas.id));
-  } else if (state.game) {
+  } else {
     add("新建文件夹", () => createFolder());
     if (folder) add("重命名文件夹", () => renameFolder(folder));
     add("导入素材", () => $("file-picker").click());
     if (state.selected.size) add("归类所选素材", () => createAtlas());
-    add("查看全部素材", () => navigate(route(state.game, state.folder, { board: true })));
-    add("素材图集", () => navigate(route(state.game, state.folder, { filter: "resource" })));
-    add("UI 图集", () => navigate(route(state.game, state.folder, { filter: "ui" })));
+    add("查看全部素材", () => navigate(route(state.folder, { board: true })));
+    add("素材图集", () => navigate(route(state.folder, { filter: "resource" })));
+    add("UI 图集", () => navigate(route(state.folder, { filter: "ui" })));
     add("搜索素材", () => formDialog("搜索素材", "名称", async (value) => {
       state.search = value.trim();
       $("dialog").close();
-      if (!new URLSearchParams(location.search).has("board")) history.replaceState(null, "", route(state.game, state.folder, { board: true }));
+      if (!new URLSearchParams(location.search).has("board")) {
+        history.replaceState(null, "", route(state.folder, { board: true }));
+        state.filter = "";
+      }
       draw();
     }, "搜索"));
     add("适应画布", () => { state.camera = { x: 0, y: 0, scale: 0.75 }; draw(); });
-  } else add("本地素材", () => navigate(route(LOCAL.game)));
+  }
   menu.replaceChildren(...items);
   menu.hidden = false;
   const x = event.clientX ?? event.target.getBoundingClientRect().left;
@@ -495,7 +473,7 @@ async function uploadFiles(files, versionOf = null) {
       failures.push(file.name + " · " + error.message);
     }
   }
-  if (!versionOf && saved) history.replaceState(null, "", route(state.game || LOCAL.game, folder, { board: true }));
+  if (!versionOf && saved) history.replaceState(null, "", route(folder, { board: true }));
   await refresh();
   if (versionOf && saved) await editMaterial(versionOf.id);
   report("已在本地保存 " + saved + " 个文件" + (failures.length ? " · " + failures.join("，") : ""), failures.length > 0);
@@ -553,7 +531,8 @@ async function viewMaterial(id, version) {
   $("imageTitle").textContent = asset.name;
   const total = asset.versions.length;
   const selected = total - asset.versions.findIndex((entry) => entry.id === asset.version);
-  $("imageMeta").textContent = (workspaceFor(state.game)?.name || LOCAL.name) + " · V" + selected;
+  const folderName = state.folders.find((folder) => folder.id === asset.folder)?.name;
+  $("imageMeta").textContent = [folderName, "V" + selected].filter(Boolean).join(" · ");
   $("materialId").textContent = asset.id;
   $("materialId").title = "复制素材 ID";
   $("materialId").onclick = task(() => copyIdentity(asset.id));
@@ -609,7 +588,7 @@ function showPlacement(id, version) {
 async function editMaterial(id, version) {
   const asset = await request("/api/materials/" + id + (version ? "?version=" + version : ""));
   const inspection = await request("/api/inspect?id=" + id + queryVersion(asset.version));
-  const folderInput = element("select", { "aria-label": "移动到文件夹" }, ...state.folders.map((folder) => (
+  const folderInput = element("select", { "aria-label": "移动到文件夹" }, ...state.folders.filter(isVisibleFolder).map((folder) => (
     element("option", { value: folder.id }, folderTrail(folder.id).map((entry) => entry.name || "全部素材").join(" / "))
   )));
   folderInput.value = asset.folder;

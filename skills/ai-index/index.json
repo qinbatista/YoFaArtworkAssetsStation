@@ -46,7 +46,7 @@
     },
     {
       "id": "website",
-      "summary": "Serve and render the standalone material workspace.",
+      "summary": "Open and serve the standalone material collection and folder canvas.",
       "document": "skills/ai-index/website.md",
       "sources": [
         "station/server.py",
@@ -70,7 +70,14 @@
           "file": "website/station.js",
           "symbol": "showDialog",
           "anchor": "function showDialog(title, ...children) {",
-          "summary": "Render material, atlas and alignment details from the content available for the current view."
+          "summary": "Render material properties, atlas details, and split results."
+        },
+        {
+          "id": "open-collection",
+          "file": "website/station.js",
+          "symbol": "refresh",
+          "anchor": "async function refresh(revealAtlas) {",
+          "summary": "Resolve direct and legacy folder links within the single local collection."
         },
         {
           "id": "mount-board",

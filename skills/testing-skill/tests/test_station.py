@@ -81,18 +81,19 @@ class ArtworkStationTests(unittest.TestCase):
     def test_local_upload_version_classification_placement_and_restart(self):
         _, image = artwork(3)
         with self.website():
-            self.assertIn(b"YoFaArtworkAssetsStation", self.request("/ui"))
+            page = self.request("/ui")
+            self.assertIn(b"YoFaArtworkAssetsStation", page)
+            self.assertIn(b'id="folderGrid"', page)
+            self.assertNotIn(b'id="gameGrid"', page)
+            self.assertEqual(self.request("/"), page)
             self.assertIn(b"splitEditor", self.request("/station.js"))
-            self.assertEqual(self.request("/api/library")["alignment"]["status"], "bundled")
+            empty_catalog = self.request("/api/library")
+            self.assertEqual(empty_catalog["alignment"]["status"], "bundled")
+            self.assertEqual([entry["id"] for entry in empty_catalog["folders"]], ["root"])
             folder = self.request("/api/folders", {"parent": "root", "name": "图标"})["id"]
             upload = uuid4().hex
             item = self.upload(image, "树.png", folder, upload=upload)
             self.assertEqual(self.upload(image, "树.png", folder, upload=upload)["id"], item["id"])
-            workspaces = self.request("/api/library")["workspaces"]
-            self.assertEqual([entry["game"] for entry in workspaces], ["spritetamer", "gold-rush", "bullet-time"])
-            game_folders = [self.request("/api/workspaces", {"game": entry["game"]})["id"] for entry in workspaces]
-            self.assertEqual(game_folders, [entry["folder"] for entry in workspaces])
-            self.assertEqual(self.request("/api/workspaces", {"game": workspaces[0]["game"]})["id"], game_folders[0])
             self.request("/api/folders/" + folder, {"name": "树与图标"})
             empty = self.upload(b"", "空文件.data", folder)
             self.assertEqual(self.request("/api/materials/" + empty["id"] + "/original"), b"")

@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, quote, urlsplit
 
 from .alignment import PROJECT
 from .library import LibraryError, ROOT_FOLDER, identifier
-from .presentation import WORKSPACES, presentation_file
+from .presentation import presentation_file
 from .splitting import open_pixels, split_scope
 
 
@@ -33,6 +33,7 @@ SPLIT_FILE = re.compile(
 
 class StationServer(ThreadingHTTPServer):
     daemon_threads = True
+    request_queue_size = 32
 
     def __init__(self, port, library, alignment):
         super().__init__(("127.0.0.1", port), StationHandler)
@@ -144,13 +145,7 @@ class StationHandler(BaseHTTPRequestHandler):
             return self.send_file(presentation, f"{media_type}; charset=utf-8")
         if path == "/api/library":
             state = self.library.catalog()
-            return self.send_json({
-                **state, "alignment": self.server.alignment.current(),
-                "workspaces": [
-                    {"game": slug, "name": name, "folder": f"workspace-{slug}"}
-                    for slug, name in WORKSPACES.items()
-                ],
-            })
+            return self.send_json({**state, "alignment": self.server.alignment.current()})
         if path == "/api/inspect":
             scope = query.get("id")
             result = self.library.source_scope(scope, query.get("version"))
@@ -198,12 +193,6 @@ class StationHandler(BaseHTTPRequestHandler):
             )
             return self.send_json(item, 201)
         body = self.json_body()
-        if path == "/api/workspaces":
-            slug = body.get("game")
-            if not isinstance(slug, str) or slug not in WORKSPACES:
-                raise LibraryError("找不到游戏素材工作区")
-            folder = self.library.ensure_workspace(slug, WORKSPACES[slug])
-            return self.send_json({"id": folder})
         if path == "/api/folders":
             folder = self.library.create_folder(body.get("name"), body.get("parent", ROOT_FOLDER))
             return self.send_json({"id": folder}, 201)

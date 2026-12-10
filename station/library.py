@@ -171,22 +171,6 @@ class Library:
             self.folder(database, folder_id)
             database.execute("UPDATE folders SET name = ? WHERE id = ?", (title(name), folder_id))
 
-    def ensure_workspace(self, slug, name):
-        folder_id = f"workspace-{slug}"
-        with self.connect(write=True) as database:
-            if database.execute("SELECT 1 FROM folders WHERE id = ?", (folder_id,)).fetchone():
-                return folder_id
-            candidate = name
-            number = 1
-            while database.execute(
-                "SELECT 1 FROM folders WHERE parent = ? AND name = ? COLLATE NOCASE",
-                (ROOT_FOLDER, candidate),
-            ).fetchone():
-                number += 1
-                candidate = f"{name} ({number})"
-            database.execute("INSERT INTO folders VALUES (?, ?, ?)", (folder_id, candidate, ROOT_FOLDER))
-        return folder_id
-
     @staticmethod
     def version(database, material_id, version_id=None):
         row = database.execute(

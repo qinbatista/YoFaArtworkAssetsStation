@@ -4,4 +4,4 @@
 
 The browser and CLI select retained versions through the same catalog. Folder moves update metadata and start a new canvas position. File placement produces verified copies under the library's `placed/` directory with conflict-safe filenames.
 
-The original game selectors open separate local folder roots. Opening a game creates its root if necessary. Existing standalone folders and materials remain accessible from the local workspace and retained IDs are stable when a folder is renamed.
+The site opens the single local root directly. Existing folder, material, and atlas IDs remain stable. Links with a legacy game parameter resolve through an existing folder ID. Legacy workspace folders with content appear as stored folders, and empty ones are omitted from the site.
