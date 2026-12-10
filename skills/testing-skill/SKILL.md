@@ -19,4 +19,6 @@ Use the supported Simplified Chinese UI at desktop and narrow widths. Open the c
 
 Verify that the collection background context menu offers only folder creation. Check the folder canvas context menu and a retained material or atlas card for the appropriate intake, grouping, and split controls.
 
+Inspect the painted confirm button in the compact folder dialog at desktop and narrow widths. Exercise both clicking the button and pressing Enter. Check that a duplicate name leaves the dialog open with visible feedback.
+
 Include a fresh atlas detail with no split history and the alignment dialog when its optional guidance section is absent.

@@ -35,16 +35,23 @@ html[data-yofa-theme="aurora"] .material-folder:focus-visible { outline-offset: 
 .context-menu > .ui-material-action, .context-menu > .ui-material-action:hover { background: #ffc24d; color: #3b2600; }
 #dialog { border: 1px solid var(--glass-border); border-radius: 12px; background: var(--glass-surface-strong); color: var(--text); max-height: calc(100dvh - 32px); overflow: auto; }
 #dialog[data-wide="true"] { width: min(1050px, calc(100vw - 32px)); }
+#dialog > * { position: relative; z-index: 1; }
 #dialog::backdrop { background: var(--glass-backdrop); }
 .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
 .dialog-head h2 { margin: 0; overflow-wrap: anywhere; }
+#dialog[data-compact="true"] { width: min(288px, calc(100vw - 24px)); padding: 12px; }
+#dialog[data-compact="true"] .dialog-head { min-height: 32px !important; height: 32px !important; padding: 0 !important; margin-bottom: 8px; }
+#dialog[data-compact="true"] #close-dialog { width: 32px; min-height: 32px; height: 32px; }
+.compact-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.compact-form > input { margin: 0; }
+.compact-form > button { min-width: 60px; }
 .dialog-body, .form-stack, .dialog-pane, .list { display: grid; gap: 10px; min-width: 0; align-content: start; }
 .dialog-body h3 { margin: 0 0 4px; font-size: 15px; }
 .dialog-body p { margin: 0; }
 .actions, .download-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .field { display: grid; gap: 4px; }
 .field > span, .muted { color: var(--glass-muted); font-size: 13px; }
-.field > input, .field > select, .list-row > input { width: 100%; min-width: 0; min-height: 36px; padding: 5px 8px; color: var(--text); background: #101923; border: 1px solid var(--glass-border); border-radius: 6px; }
+.compact-form > input, .field > input, .field > select, .list-row > input { width: 100%; min-width: 0; min-height: 36px; padding: 5px 8px; color: var(--text); background: #101923; border: 1px solid var(--glass-border); border-radius: 6px; }
 .primary { color: #eaf7ff; background: #285775; border-color: #49809d; }
 .quiet-button:disabled { opacity: .45; cursor: default; }
 .check-row { display: flex; align-items: center; gap: 7px; min-height: 32px; }

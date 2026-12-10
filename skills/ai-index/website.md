@@ -4,4 +4,6 @@
 
 Leave the collection and canvas surfaces blank until they contain records. The collection background menu offers folder creation. A folder card can be renamed from its menu. The canvas owns import, file drop and paste, grouping, and split actions. Open retained root materials through their collection card.
 
+Use a compact input and visible submit action for single-field dialogs. Keep dialog content and validation feedback above the inherited glass background layer.
+
 [Presentation](../../station/presentation.py) owns the exact source stylesheet routes and offline bundle. Compare the rendered home with the original folder collection inside a game. Check canvas, preview, header, and card access at shared desktop and narrow widths. Use the [website acceptance route](verification.md) for rendered checks.

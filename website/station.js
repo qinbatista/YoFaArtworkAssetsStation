@@ -98,19 +98,22 @@ function humanSize(bytes) {
 function showDialog(title, ...children) {
   closeMenu();
   if ($("imageDialog").open) $("imageDialog").close();
-  $("dialog").dataset.wide = String(children.some((child) => child?.matches?.(".detail-layout, .split-layout")));
+  const dialog = $("dialog");
+  dialog.dataset.wide = String(children.some((child) => child?.matches?.(".detail-layout, .split-layout")));
+  dialog.dataset.compact = String(children.length === 1 && children[0]?.matches?.(".compact-form"));
   $("dialog-title").textContent = title;
   $("dialog-body").replaceChildren(...children.filter((child) => child != null));
-  if (!$("dialog").open) $("dialog").showModal();
+  if (!dialog.open) dialog.showModal();
   report();
 }
 
 $("close-dialog").addEventListener("click", () => $("dialog").close());
 
 function formDialog(title, label, action, submitLabel = "保存", initial = "") {
-  const value = element("input", { type: "text", required: "", maxlength: "180", autofocus: "", value: initial });
+  const value = element("input", { type: "text", required: "", maxlength: "180",
+    autofocus: "", autocomplete: "off", "aria-label": label, placeholder: label, value: initial });
   const submit = element("button", { class: "quiet-button primary", type: "submit" }, submitLabel);
-  const form = element("form", { class: "form-stack" }, field(label, value), element("div", { class: "actions" }, submit));
+  const form = element("form", { class: "compact-form" }, value, submit);
   form.addEventListener("submit", task(async (event) => {
     event.preventDefault();
     submit.disabled = true;
@@ -367,7 +370,7 @@ function createFolder() {
     await request("/api/folders", { name, parent });
     $("dialog").close();
     await navigate(route(parent));
-  }, "创建");
+  }, "确定");
 }
 
 function renameFolder(folder) {
