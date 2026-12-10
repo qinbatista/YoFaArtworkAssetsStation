@@ -61,6 +61,10 @@ def read_upstream(root):
         if not source.is_relative_to(root):
             raise ValueError(f"Source escapes the YoFaAssets checkout: {name}")
         sources[name] = source.read_bytes()
+    return contract_from_sources(sources)
+
+
+def contract_from_sources(sources):
     atlas, marks, psd = (ast.parse(sources[name], filename=name) for name in POLICY_SOURCES)
     contract = {
         "format": 1,

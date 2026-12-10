@@ -52,9 +52,11 @@ Use the [asset placement Skill](skills/assets-management/SKILL.md), [material at
 
 ## Align with YoFaAssets
 
-The app checks the adjacent `YoFaAssets` checkout automatically, or reads the checkout selected by `YOFA_ASSETS_ROOT` or `--yofa-assets <checkout>`. It reads the matching upstream stylesheets on each page load and applies current material limits and compatible image formats. When upstream Skill guidance changes, **同步** shows the count and `align` identifies the changed documents. The standalone app's file operations go through its local library.
+YoFaAssets is the upstream owner of the shared presentation and portable Skills. Its foreground `git-sync` publishes changes to this repository. The [mirror manifest](mirror.json) records all synchronized paths. A clean sibling checkout on the publishing computer updates automatically. A separate installation receives the same HTML, JavaScript, styles and Skills with its normal Git update.
 
-When the upstream checkout is unavailable, the app uses the bundled [stylesheets](website/yofa/source.json) and [rules](station/yofa-contract.json). Use `--standalone` to select both bundles explicitly. Maintainers can refresh the rules with `--yofa-assets <checkout> align --write-bundle`. The stylesheet manifest records the source revision and SHA-256 of each bundled file.
+The app checks the adjacent `YoFaAssets` checkout automatically, or reads the checkout selected by `YOFA_ASSETS_ROOT` or `--yofa-assets <checkout>`. It reads the matching upstream stylesheets on each page load and applies current material limits and compatible image formats. **同步** and `align` report when linked guidance differs from the installed bundle.
+
+An independent installation uses the bundled [stylesheets](website/yofa/source.json), [rules](station/yofa-contract.json) and local Skills. Use `--standalone` to select the offline bundle explicitly. File operations continue to use the local library in either mode.
 
 ## License
 

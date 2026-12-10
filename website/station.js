@@ -1,5 +1,9 @@
 import { mountBoard } from "/board.js";
 
+const folderCopy = Object.freeze({
+    create: '新建文件夹', rename: '重命名文件夹', remove: '删除文件夹', confirm: '确定',
+  });
+
 const $ = (id) => document.getElementById(id);
 const ROOT_FOLDER = "root";
 const LEGACY_FOLDER_PREFIX = "workspace-";
@@ -367,15 +371,15 @@ async function copyIdentity(id) {
 
 function createFolder() {
   const parent = state.folder;
-  formDialog("新建文件夹", "文件夹名称", async (name) => {
+  formDialog(folderCopy.create, "文件夹名称", async (name) => {
     await request("/api/folders", { name, parent });
     $("dialog").close();
     await navigate(route(parent));
-  }, "确定");
+  }, folderCopy.confirm);
 }
 
 function renameFolder(folder) {
-  formDialog("重命名文件夹", "文件夹名称", async (name) => {
+  formDialog(folderCopy.rename, "文件夹名称", async (name) => {
     await request("/api/folders/" + folder.id, { name });
     $("dialog").close();
     await refresh();
@@ -434,10 +438,10 @@ function openFolderMenu(event) {
   event.preventDefault();
   const folderId = event.target.closest("[data-folder]")?.dataset.folder;
   const folder = state.folders.find((entry) => entry.id === folderId);
-  const items = [menuButton("新建文件夹", createFolder)];
+  const items = [menuButton(folderCopy.create, createFolder)];
   if (folder) {
-    items.push(menuButton("重命名文件夹", () => renameFolder(folder)),
-      menuButton("删除文件夹", () => deleteFolder(folder), "danger"));
+    items.push(menuButton(folderCopy.rename, () => renameFolder(folder)),
+      menuButton(folderCopy.remove, () => deleteFolder(folder), "danger"));
   }
   showContextMenu(event, items);
 }
@@ -465,7 +469,7 @@ function openCanvasMenu(event, card) {
     add("拆分图集", () => splitEditor(atlas.id));
     add("放置原文件", () => showPlacement(atlas.id));
   } else {
-    add("新建文件夹", () => createFolder());
+    add(folderCopy.create, () => createFolder());
     add("导入素材", () => $("file-picker").click());
     if (state.selected.size) add("归类所选素材", () => createAtlas());
     add("查看全部素材", () => navigate(route(state.folder, { board: true })));

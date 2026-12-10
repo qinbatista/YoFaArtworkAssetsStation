@@ -11,3 +11,7 @@ description: Split one selected UI original into editable local Photoshop layers
 4. Reopen the layered PSD and compare its canvas, editable pixel layers and positions. Inspect transparency and visible color at native size. Report any intentionally omitted regions or moved layers.
 
 To select one member inside a UI atlas, use that atlas ID and bind the member in the plan, or use `--member <material-id>` with grid splitting. Review the remaining member coverage in the manifest.
+
+## Shared source contract
+
+Bind the single split to one exact original and version. Give independently reusable controls and states their own layers and keep each piece at its source offset.

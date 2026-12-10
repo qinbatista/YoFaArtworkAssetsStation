@@ -1,18 +1,18 @@
 {
   "project": "YoFaAssets",
-  "revision": "232a42a8a4e4ff340d46ae95ea9205a7dd5de370",
+  "revision": "4f71fb86c4e5aa2e306ec8e72e44ea4d9ce2dad8",
   "sha256": {
-    "shared/glass.css": "1b0774e1b7d6abfc2604df40f5354ff0e3621bdef192c4b1751d8373a9bdb24b",
-    "shared/glass-home.css": "c2d363d8aa16fb11e51e7a88df40119d636ff433443a26ef196de8d06873956d",
-    "shared/glass-workspaces.css": "91ea34763e6271c56a5fa43b0747bcedef55ff40dbb98f9744863a73e7eb0a09",
-    "shared/glass-tools.css": "844ed7363b210ccdc3c3558683b3e6a6f653c5553327487ecf20f01db20dd95c",
-    "shared/tabs.css": "be3309a7063085ab2bf78933b3c14bbb15411666f0c15c0db221eff2b756bdc1",
-    "ui-gallery/styles.css": "b8bc6a6bbb8237a6f23255bb21711305d626bd11ac11d0da0cec335e13dad483",
-    "ui-gallery/materials.css": "2b40049e8779031fb1058f60a6f660ae4c950c6fd7e9d88507daf7e5b3bfd46e",
-    "ui-gallery/detail.css": "5dc6494d428470de6e43764aae335e60bc800877e70b2cc5647f4ecc6094021f",
-    "library-home/navigation.css": "28cda4b01a87026fa5ffe48ba150d7f06303ca91ad9b1d4f4c60484e362855ea",
     "library-home/global-sync.css": "e737ec6b16d27dc643bfda68dfe7f0497c9bfb195a2aa2d61fe8ca75cefab34c",
+    "library-home/navigation.css": "28cda4b01a87026fa5ffe48ba150d7f06303ca91ad9b1d4f4c60484e362855ea",
     "planning/editor.css": "f962af1625e4bd8046141b6e9c49308b5b44276b1ab5b60fa8810d2a10b14d3e",
-    "shared/glass-theme.js": "658ce93687db9ccaec3bd95045d3f4e00b434484b3f3661559e7f19dd2808a48"
+    "shared/glass-home.css": "c2d363d8aa16fb11e51e7a88df40119d636ff433443a26ef196de8d06873956d",
+    "shared/glass-theme.js": "658ce93687db9ccaec3bd95045d3f4e00b434484b3f3661559e7f19dd2808a48",
+    "shared/glass-tools.css": "844ed7363b210ccdc3c3558683b3e6a6f653c5553327487ecf20f01db20dd95c",
+    "shared/glass-workspaces.css": "91ea34763e6271c56a5fa43b0747bcedef55ff40dbb98f9744863a73e7eb0a09",
+    "shared/glass.css": "ecce1e82eb70996f5b4c4f317db3b95179a85fd0da5506aa1cd7a7b4c7a41ccf",
+    "shared/tabs.css": "be3309a7063085ab2bf78933b3c14bbb15411666f0c15c0db221eff2b756bdc1",
+    "ui-gallery/detail.css": "5dc6494d428470de6e43764aae335e60bc800877e70b2cc5647f4ecc6094021f",
+    "ui-gallery/materials.css": "cc296def91763aebc04a66e37cdbfe588accff552b84201afadc4cb131ff94a4",
+    "ui-gallery/styles.css": "b8bc6a6bbb8237a6f23255bb21711305d626bd11ac11d0da0cec335e13dad483"
   }
 }

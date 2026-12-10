@@ -1,9 +1,8 @@
 {
-  "format": 1,
-  "resourceCollectionSchema": 25,
-  "uiAtlasSchema": 20,
-  "uiMarkSchema": 5,
   "atlasMemberLimit": 256,
+  "format": 1,
+  "maxCanvasPixels": 36000000,
+  "maxLayerPixels": 96000000,
   "rasterSuffixes": [
     ".gif",
     ".jpeg",
@@ -11,18 +10,19 @@
     ".png",
     ".webp"
   ],
-  "maxCanvasPixels": 36000000,
-  "maxLayerPixels": 96000000,
+  "resourceCollectionSchema": 25,
   "sourceFiles": {
-    "AGENTS.md": "6a124ab3bd734f8c5c0e2e31670d2651c2e1a4fd2cb261d4a7f7b5ef05d57728",
-    "skills/assets-management/SKILL.md": "3be2b65f0cc2e94607d49916a283efecb469e1a14713dc8f8c0440e825fed318",
-    "skills/assets-management/references/folder-ui-classification.md": "eef0b48451fb06ed7b11a28892a83864de645d0e36a8a69ad335d0b363629a27",
-    "skills/ui-split/SKILL.md": "bd3f4d76d0e7467838666fde324b8330454e98a077407aa12328415c68f08d52",
-    "skills/ui-ordinary-split/SKILL.md": "d9ee5d0fd7d493b2a07416461c689e86038a7089573a9222c2adefec971ae16d",
-    "skills/ui-collection-split/SKILL.md": "76c8040b938e577adb5d469b797f4fec173c4717a60ce896cfee349ad0f333d8",
-    "skills/ui-split/references/png-to-layered-psd.md": "5acadee87c041a55374306423588704ae68de601dc5a48d268a8f659ef6a460b",
+    "AGENTS.md": "5f51f18ce9f132d14638894660e48d28ec080f91979cf0263e810104b79ff7bf",
     "scripts/ui_atlases.py": "c87d1c41dcc57a2765f301ff201e016fd21ad5f870c2f501406b8a36deb735bf",
     "scripts/ui_image_marks.py": "4c021a344371b8a40dae2f58456c9696be8d829665a35b717b3f1e4efb735b25",
-    "scripts/ui_psd_export.py": "e830290b4d0b2d0c8e1c889d10fdbb22b8127be6f4f390590b4eafb76cfb2da5"
-  }
+    "scripts/ui_psd_export.py": "e830290b4d0b2d0c8e1c889d10fdbb22b8127be6f4f390590b4eafb76cfb2da5",
+    "skills/assets-management/SKILL.md": "855f2cff7ee221d7ac3a2fa8e67851372eb00968eba5b0d0b985f6769a2f91df",
+    "skills/assets-management/references/folder-ui-classification.md": "eef0b48451fb06ed7b11a28892a83864de645d0e36a8a69ad335d0b363629a27",
+    "skills/ui-collection-split/SKILL.md": "612814e20db22af2570cfc28fe6039b9cbb650ae6681452c0d2bcfdb0483471c",
+    "skills/ui-ordinary-split/SKILL.md": "bd9efc58d280d2df9ffb61341949e4abdbbf69bfb288831f83655ae62c45fd63",
+    "skills/ui-split/SKILL.md": "1cdd26420c20644f3923d319d98c8889849d42669ba9e453d526f6c212e00457",
+    "skills/ui-split/references/png-to-layered-psd.md": "5acadee87c041a55374306423588704ae68de601dc5a48d268a8f659ef6a460b"
+  },
+  "uiAtlasSchema": 20,
+  "uiMarkSchema": 5
 }

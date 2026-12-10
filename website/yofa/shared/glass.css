@@ -3,6 +3,7 @@
 @import url('/shared/glass-tools.css?v=headers-20260930');
 @import url('/shared/tabs.css?v=unified-tabs-20261003-r2');
 
+/* station-aurora:start */
 /* One atmosphere and one material vocabulary, independent of each module's layout. */
 html[data-yofa-theme="aurora"] {
   color-scheme: dark;
@@ -284,6 +285,7 @@ html[data-yofa-theme="aurora"] [data-page-toolbar] [data-page-title]:not([data-t
 @media (prefers-reduced-motion: reduce) {
   .yofa-aurora::before, .yofa-aurora-field { animation: none; will-change: auto; }
 }
+/* station-aurora:end */
 @media (prefers-contrast: more) {
   html[data-yofa-theme="aurora"] { --glass-surface: rgba(13, 17, 24, .95); --glass-surface-strong: #0d1118; --glass-border: rgba(225, 239, 255, .48); }
   html[data-yofa-theme="aurora"][data-theme="light"] { --glass-surface: rgba(255, 255, 255, .94); --glass-surface-strong: #fff; --glass-border: #6e7f9b; }

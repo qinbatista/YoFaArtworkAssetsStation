@@ -19,3 +19,7 @@ Use the interpreter and library selection that started the website. Follow the [
 ## Source alignment
 
 Run `python -B bin/artwork_station.py align`. When `changedGuidance` lists a path, open that file in the resolved YoFaAssets checkout and check its scope before applying the local workflow. Use the adjacent `YoFaAssets` checkout or the one explicitly configured by the operator. The station uses its bundled contract independently when that checkout is unavailable.
+
+## Shared source contract
+
+Bind every placement to the exact original bytes, selected version, and destination. Reopen the placed file and verify its identity against the selected version.

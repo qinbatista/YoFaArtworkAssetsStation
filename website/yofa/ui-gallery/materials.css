@@ -41,6 +41,9 @@
 @media(prefers-reduced-motion:reduce){.material-drag-preview {animation:none;}}
 .material-folder-grid:focus, .material-folder-grid:focus-visible {outline:none;}
 .material-folder-dialog {width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:18px;}
+#materialFolderDialog {width:min(288px,calc(100vw - 24px));padding:12px;}
+#materialFolderDialog .material-folder-error:empty {display:none;}
+[data-open-archive]:not([hidden]) {display:block;width:max-content;margin:8px auto 0;}
 .material-folder-dialog h2 {font-size:16px;}
 .material-folder-dialog form {min-width:0;}
 .material-folder-dialog input {display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:6px;padding:8px 10px;border:1px solid #687b8e;border-radius:6px;background:#101923;font:inherit;}
