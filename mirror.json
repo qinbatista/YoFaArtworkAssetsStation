@@ -11,7 +11,7 @@
     "station/alignment.py": "5b1083b682060b7e4c2bbe9da0e5c102af205df19134509a4dfdfcdef97896e5",
     "station/yofa-contract.json": "ea6e360d98721552cffa603a0be16ed469f8a62da359d1e6725ee58b825063b1",
     "website/board.js": "4547753b165b9059e730217a85dcf2b3ffb656fabdb1ac37e6baf4d4b4c8d257",
-    "website/index.html": "906839b7da6534f4579baff044f21dc468ea9f331089c23df7d7b888c9b08979",
+    "website/index.html": "fe2980e91fb1b6f05df32c198fd481ed0e58f5a45e8a8db2a0f340a9f09a1e90",
     "website/station.css": "412ea871b88e912d660fe3b372f9a64f01d6ff50e68a341001ab075266498bc2",
     "website/station.js": "b1016c834cc58ff4bae6d90e88327eec04c6e0ac2c7e2809ece0b1512aae37f0",
     "website/yofa/library-home/global-sync.css": "e737ec6b16d27dc643bfda68dfe7f0497c9bfb195a2aa2d61fe8ca75cefab34c",
@@ -23,7 +23,7 @@
     "website/yofa/shared/glass-workspaces.css": "91ea34763e6271c56a5fa43b0747bcedef55ff40dbb98f9744863a73e7eb0a09",
     "website/yofa/shared/glass.css": "ecce1e82eb70996f5b4c4f317db3b95179a85fd0da5506aa1cd7a7b4c7a41ccf",
     "website/yofa/shared/tabs.css": "be3309a7063085ab2bf78933b3c14bbb15411666f0c15c0db221eff2b756bdc1",
-    "website/yofa/source.json": "d98eafab0155018f04831d6dbe1f0a88118658815da301089c5a51f0d5ecc8a0",
+    "website/yofa/source.json": "15f646dcf3c83ce0a9c8cf8ffc02c772b593a697e5d88a8c3b6a0c55f3f620c3",
     "website/yofa/ui-gallery/detail.css": "5dc6494d428470de6e43764aae335e60bc800877e70b2cc5647f4ecc6094021f",
     "website/yofa/ui-gallery/materials.css": "cc296def91763aebc04a66e37cdbfe588accff552b84201afadc4cb131ff94a4",
     "website/yofa/ui-gallery/styles.css": "b8bc6a6bbb8237a6f23255bb21711305d626bd11ac11d0da0cec335e13dad483"
