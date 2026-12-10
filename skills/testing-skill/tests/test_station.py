@@ -16,7 +16,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 from psd_tools import PSDImage
 
 from station.alignment import Alignment, BUNDLE, POLICY_SOURCES, PROJECT, RULE_SOURCES
@@ -104,9 +104,11 @@ class ArtworkStationTests(unittest.TestCase):
             with self.assertRaises(HTTPError) as invalid:
                 self.request("/api/place", {"id": ui["id"], "folder": "../foreign"})
             self.assertEqual(invalid.exception.code, 400)
+            invalid.exception.close()
             with self.assertRaises(HTTPError) as cross_origin:
                 self.request("/api/folders", {"name": "Foreign"}, origin="https://example.invalid")
             self.assertEqual(cross_origin.exception.code, 403)
+            cross_origin.exception.close()
             placed = self.request("/api/place", {"id": ui["id"], "folder": "export/icons"})
             added = self.request("/api/place", {"id": item["id"], "folder": "export/icons"})
             self.assertNotEqual(placed["files"][0]["path"], added["files"][0]["path"])
@@ -163,8 +165,13 @@ class ArtworkStationTests(unittest.TestCase):
                 self.assertEqual([(layer.name, layer.left, layer.top) for layer in document],
                                  [("共享徽章", expected_x, 4), ("底板", 11, 12)])
                 self.assertTrue(visible_match(original, document.composite(force=True).convert("RGBA")))
-                self.assertTrue(visible_match(original, document.topil().convert("RGBA")))
-                self.assertEqual(Image.open(psd).size, original.size)
+                preview = document.topil().convert("RGBA")
+                self.assertEqual(preview.getchannel("A").tobytes(), original.getchannel("A").tobytes())
+                # PSD previews round 8-bit RGB when storing and removing the white matte.
+                delta = ImageChops.difference(preview.convert("RGBa"), original.convert("RGBa"))
+                self.assertTrue(all(high <= 1 for _, high in delta.getextrema()))
+                with Image.open(psd) as independent:
+                    self.assertEqual(independent.size, original.size)
                 part = member["layers"][0]
                 self.assertEqual(sha_file(directory / part["file"]), part["sha256"])
                 with Image.open(directory / part["file"]) as png:
