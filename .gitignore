@@ -1,0 +1,7 @@
+/Cache/
+/Library/
+/skills/ai-index/cache/current.json
+/.venv/
+__pycache__/
+*.py[cod]
+.DS_Store

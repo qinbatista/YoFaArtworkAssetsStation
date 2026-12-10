@@ -1,0 +1,19 @@
+---
+name: assets-management
+description: Save, classify, version, and place original material in the standalone local artwork station.
+---
+
+# Assets Management
+
+This is the local-workspace adaptation of YoFaAssets `skills/assets-management`. Use the exact folder, material ID, selected version and SHA throughout. The station database owns membership and current pointers. Local originals remain immutable.
+
+1. In the material library, open or create the destination folder, then import the files. Verify each original name and reopened version. Any file can be saved as an original. A preview requires a supported, decodable image.
+2. Move or rename the material from its detail. Mark a decodable image as UI only when it represents a UI original. Choose **组建图集** to group exact versions in selection order. A group of individually UI-marked images becomes a UI atlas. Mixed content uses the material atlas classification.
+3. For canvas placement, move cards in **摆放画布** and read back their coordinates after reopening. For file placement, use **放置文件**, or `python -B bin/artwork_station.py place <id> --folder <relative-directory>`. Use `--version` for a retained material version. Read the returned path and compare its SHA with the inspected original. The library chooses a separate name when a different file already occupies a destination.
+4. Use `python -B bin/artwork_station.py inspect <id>` to bind an exact source before a split. Route material atlases to [Asset Atlas Split](../asset-atlas-split/SKILL.md) and UI to [UI Split](../ui-split/SKILL.md).
+
+Use the interpreter and library selection that started the website. Follow the [launch instructions](../../README.md#start) for host-specific commands.
+
+## Source alignment
+
+Run `python -B bin/artwork_station.py align`. When `changedGuidance` lists a path, open that file in the resolved YoFaAssets checkout and check its scope before applying the local workflow. Use the adjacent `YoFaAssets` checkout or the one explicitly configured by the operator. The station uses its bundled contract independently when that checkout is unavailable.

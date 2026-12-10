@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YoFaArtworkAssetsStation · 素材站</title>
+  <link rel="stylesheet" href="/station.css">
+  <script src="/station.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="YoFaArtworkAssetsStation 首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">YoFa <strong>Artwork Station</strong></span>
+    </a>
+    <button id="alignment" class="status-button" type="button">本地规则</button>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" aria-label="素材库导航">
+      <nav class="views" aria-label="工作区">
+        <button type="button" data-view="materials" aria-current="page"><span aria-hidden="true">▦</span>素材库</button>
+        <button type="button" data-view="resource"><span aria-hidden="true">▤</span>素材图集</button>
+        <button type="button" data-view="ui"><span aria-hidden="true">◫</span>UI 图集</button>
+        <button type="button" data-view="canvas"><span aria-hidden="true">⌗</span>摆放画布</button>
+      </nav>
+      <div class="folder-heading">
+        <h2>文件夹</h2>
+        <button id="new-folder" class="icon-button" type="button" title="新建文件夹" aria-label="新建文件夹">+</button>
+      </div>
+      <nav id="folders" class="folders" aria-label="文件夹"></nav>
+      <a class="guide-link" href="/guide/assets-management" target="_blank" rel="noopener">素材管理 Skill ↗</a>
+    </aside>
+    <main id="workspace">
+      <div class="workspace-heading">
+        <div class="heading-text">
+          <nav id="breadcrumbs" class="breadcrumbs" aria-label="当前位置"></nav>
+          <h1 id="view-title">素材库</h1>
+        </div>
+        <button id="upload" type="button" class="primary"><span aria-hidden="true">＋</span> 导入素材</button>
+        <input id="file-picker" type="file" multiple hidden>
+      </div>
+      <div class="toolbar">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="搜索素材或图集" aria-label="搜索素材或图集">
+        </label>
+        <div class="toolbar-actions">
+          <span id="total" class="count"></span>
+          <button id="create-atlas" type="button" disabled>组建图集</button>
+        </div>
+      </div>
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      <section id="content" aria-label="当前工作区" aria-busy="true"></section>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button id="close-dialog" type="button" class="icon-button" aria-label="关闭">×</button>
+    </div>
+    <div id="dialog-notice" class="notice dialog-notice" role="status"></div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+</body>
+</html>

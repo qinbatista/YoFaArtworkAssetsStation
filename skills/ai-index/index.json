@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "repository": "skills/ai-index/repository.md",
+    "structure": "skills/ai-index/structure.md",
+    "verification": "skills/ai-index/verification.md"
+  },
+  "modules": [
+    {
+      "id": "library",
+      "summary": "Retain originals, versions, atlas members, and placements.",
+      "document": "skills/ai-index/library.md",
+      "sources": [
+        "station/library.py",
+        "skills/assets-management/SKILL.md"
+      ],
+      "code_targets": [
+        {
+          "id": "save-original",
+          "file": "station/library.py",
+          "symbol": "Library.save_original",
+          "anchor": "def save_original(self, stream, length, *, filename, folder, upload_id, contract,",
+          "summary": "Stream exact bytes and commit a version and current pointer."
+        },
+        {
+          "id": "create-atlas",
+          "file": "station/library.py",
+          "symbol": "Library.create_atlas",
+          "anchor": "def create_atlas(self, name, folder, selected, contract):",
+          "summary": "Classify and snapshot ordered retained versions."
+        },
+        {
+          "id": "place",
+          "file": "station/library.py",
+          "symbol": "Library.place",
+          "anchor": "def place(self, scope, folder, version=None):",
+          "summary": "Publish an exact local copy to the chosen placement directory."
+        }
+      ],
+      "dependencies": [
+        {
+          "module": "alignment",
+          "reason": "Use the configured image and atlas admission limits."
+        }
+      ]
+    },
+    {
+      "id": "website",
+      "summary": "Serve and render the standalone material workspace.",
+      "document": "skills/ai-index/website.md",
+      "sources": [
+        "station/server.py",
+        "bin/artwork_station.py",
+        "website/index.html",
+        "website/station.css",
+        "website/station.js"
+      ],
+      "code_targets": [
+        {
+          "id": "write-route",
+          "file": "station/server.py",
+          "symbol": "StationHandler.write_route",
+          "anchor": "def write_route(self, path, query):",
+          "summary": "Bind local upload, classification, placement and split requests to their owners."
+        }
+      ],
+      "dependencies": [
+        {
+          "module": "library",
+          "reason": "Read and persist material workspace state."
+        },
+        {
+          "module": "splitting",
+          "reason": "Write and read actual split output."
+        }
+      ]
+    },
+    {
+      "id": "splitting",
+      "summary": "Export reviewed native components and positioned PSD layers.",
+      "document": "skills/ai-index/splitting.md",
+      "sources": [
+        "station/splitting.py",
+        "skills/asset-atlas-split/SKILL.md",
+        "skills/ui-split/SKILL.md",
+        "skills/ui-ordinary-split/SKILL.md",
+        "skills/ui-collection-split/SKILL.md"
+      ],
+      "code_targets": [
+        {
+          "id": "split-scope",
+          "file": "station/splitting.py",
+          "symbol": "split_scope",
+          "anchor": "def split_scope(library, scope, plan, contract, *, version=None, mask_root=None):",
+          "summary": "Verify source bindings and publish one split result."
+        }
+      ],
+      "dependencies": [
+        {
+          "module": "library",
+          "reason": "Resolve bound versions and record completed split directories."
+        }
+      ]
+    },
+    {
+      "id": "alignment",
+      "summary": "Read a compatible upstream rule subset and supply bundled defaults.",
+      "document": "skills/ai-index/alignment.md",
+      "sources": [
+        "station/alignment.py",
+        "station/yofa-contract.json"
+      ],
+      "code_targets": [
+        {
+          "id": "read-upstream",
+          "file": "station/alignment.py",
+          "symbol": "read_upstream",
+          "anchor": "def read_upstream(root):",
+          "summary": "Read the whitelisted upstream source contract as data."
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}

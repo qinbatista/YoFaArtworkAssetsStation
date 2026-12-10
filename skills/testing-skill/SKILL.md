@@ -1,0 +1,17 @@
+---
+name: testing-skill
+description: Verify the artwork station's local HTTP, SQLite, file, atlas split and source alignment boundaries.
+---
+
+# Artwork Station testing
+
+Run focused checks using the launch interpreter. Set `STATION_TEST_ROOT` to an existing isolated project Cache run before executing the maintained tests.
+
+| Purpose | Level | Test owner | Runner |
+| --- | --- | --- | --- |
+| Inspect live local HTTP upload, version retention, classification, placement and atlas export | 2 | [test_station.py](tests/test_station.py) | `python -B -m unittest discover -s skills/testing-skill/tests` |
+| Reopen delivered PNG and PSD files, verify source binding and compare native layers | 2 | [test_station.py](tests/test_station.py) | Same runner |
+| Exercise current upstream rules and isolated standalone fallback | 2 | [test_station.py](tests/test_station.py) | Same runner and `bin/artwork_station.py align` |
+| Confirm rendered library and split editor interactions | 2 | Built-in browser and the affected site | Start `serve` using an isolated `--library` |
+
+Use the supported Simplified Chinese UI at desktop and narrow widths. Exercise real file intake and local persistence before declaring acceptance. Keep fixtures, browser captures, dependency test caches and receipts in the test run. Leave the user's local library outside verification writes.

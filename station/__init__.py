@@ -1,0 +1,1 @@
+"""The local artwork station."""
