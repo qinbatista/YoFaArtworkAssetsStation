@@ -26,7 +26,7 @@ Open [the local material library](http://127.0.0.1:9011/ui). Use `serve --port 9
 
 ## Manage artwork
 
-- Create folders directly in the collection. Use **新建文件夹** in the empty collection or in the folder-area menu. Right-click a folder card to rename it.
+- Right-click the collection background and choose **新建文件夹**. Right-click a folder card to rename it.
 - Use the picker, drag and drop, or paste from the clipboard to add files. The library keeps original bytes and filenames, including files without a preview.
 - Click a card to view the original and its versions. Right-click for **素材属性 / 添加版本** to rename, move, or add a retained version. Use **标记为 UI 图集** on a UI source image.
 - Drag one card onto another to group them. For a larger group, Ctrl-click or Command-click cards in the same folder and use **归类所选素材**. A group of explicitly UI-marked images becomes a UI atlas. All other groups become material atlases. Each atlas keeps the selected versions and member order.

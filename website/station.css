@@ -4,16 +4,6 @@ html[data-yofa-theme="aurora"] .workspace-header > .workspace-page-title { min-w
 .workspace-header .material-folder-id[hidden] { display: none !important; }
 .workspace-stage > .material-folder-grid { flex: 1 1 auto; }
 .workspace-stage[data-dropping="true"] { outline: 2px dashed var(--glass-info); outline-offset: -6px; }
-.local-empty {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  width: min(620px, calc(100% - 48px));
-  margin: 0;
-  z-index: 2;
-}
-.local-empty .actions { justify-content: center; }
-.local-empty p { margin-bottom: 14px; }
 .local-board { display: block; position: relative; }
 .local-viewport { position: absolute; inset: 0; }
 .local-viewport .canvas-node { padding: 0; min-height: 0; }

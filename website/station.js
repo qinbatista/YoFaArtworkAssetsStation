@@ -305,18 +305,10 @@ function drawBoard(assets, atlases, revealAtlas) {
   return cards.length;
 }
 
-function emptyState(title, description, actions) {
-  $("emptyTitle").textContent = title;
-  $("emptyMessage").textContent = description;
-  $("emptyActions").replaceChildren(...actions);
-  $("emptyState").hidden = false;
-}
-
 function draw(revealAtlas) {
   const query = new URLSearchParams(location.search);
   const folder = state.folders.find((item) => item.id === state.folder);
   paintAlignment();
-  $("emptyState").hidden = true;
   $("workspaceStage").hidden = false;
   $("folderGrid").hidden = true;
   $("workspaceCanvas").hidden = true;
@@ -334,18 +326,13 @@ function draw(revealAtlas) {
     const cards = children.map((child) => folderCard(child, route(child.id)));
     if (direct.length || atlases.length) cards.unshift(folderCard(folder, route(folder.id, { board: true }), true));
     $("folderGrid").replaceChildren(...cards);
-    if (!cards.length) emptyState("暂无素材", "把本地文件拖到这里，或从本机选择。", [
-      button("新建文件夹", () => createFolder()),
-      button("导入素材", () => $("file-picker").click()),
-    ]);
     return;
   }
   $("materialFolderId").textContent = (folder.name || "本层素材") + " · " + folderIdentity();
   $("materialFolderId").title = $("materialFolderId").textContent + " · 点击复制素材文件夹 ID";
   $("materialFolderId").hidden = false;
   $("workspaceCanvas").hidden = false;
-  if (!drawBoard(direct, atlases, revealAtlas)) emptyState(state.search ? "没有匹配的素材" : "暂无图片或视频素材",
-    "拖放或粘贴文件到画布即可添加素材。", [button("导入素材", () => $("file-picker").click())]);
+  return drawBoard(direct, atlases, revealAtlas);
 }
 
 async function refresh(revealAtlas) {
@@ -441,7 +428,8 @@ function openMenu(event, card, folder) {
         history.replaceState(null, "", route(state.folder, { board: true }));
         state.filter = "";
       }
-      draw();
+      const matches = draw();
+      report(state.search && !matches ? "没有匹配的素材" : "");
     }, "搜索"));
     add("适应画布", () => { state.camera = { x: 0, y: 0, scale: 0.75 }; draw(); });
   }

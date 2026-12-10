@@ -85,6 +85,7 @@ class ArtworkStationTests(unittest.TestCase):
             self.assertIn(b"YoFaArtworkAssetsStation", page)
             self.assertIn(b'id="folderGrid"', page)
             self.assertNotIn(b'id="gameGrid"', page)
+            self.assertNotIn(b'id="emptyState"', page)
             self.assertEqual(self.request("/"), page)
             self.assertIn(b"splitEditor", self.request("/station.js"))
             empty_catalog = self.request("/api/library")
