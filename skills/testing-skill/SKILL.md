@@ -15,3 +15,5 @@ Run focused checks using the launch interpreter. Set `STATION_TEST_ROOT` to an e
 | Confirm rendered library and split editor interactions | 2 | Built-in browser and the affected site | Start `serve` using an isolated `--library` |
 
 Use the supported Simplified Chinese UI at desktop and narrow widths. Exercise real file intake and local persistence before declaring acceptance. Keep fixtures, browser captures, dependency test caches and receipts in the test run. Leave the user's local library outside verification writes.
+
+Include a fresh atlas detail with no split history and the alignment dialog when its optional guidance section is absent.

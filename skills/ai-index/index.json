@@ -62,6 +62,13 @@
           "symbol": "StationHandler.write_route",
           "anchor": "def write_route(self, path, query):",
           "summary": "Bind local upload, classification, placement and split requests to their owners."
+        },
+        {
+          "id": "show-dialog",
+          "file": "website/station.js",
+          "symbol": "showDialog",
+          "anchor": "function showDialog(title, ...children) {",
+          "summary": "Render material, atlas and alignment details from the content available for the current view."
         }
       ],
       "dependencies": [
@@ -120,6 +127,21 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "testing",
+      "summary": "Verify saved originals, atlas outputs, rendered interactions, and rule refresh.",
+      "document": "skills/ai-index/verification.md",
+      "sources": [
+        "skills/testing-skill/SKILL.md",
+        "skills/testing-skill/tests/test_station.py"
+      ],
+      "dependencies": [
+        {
+          "module": "website",
+          "reason": "Exercise the actual rendered workspace and its local API."
+        }
+      ]
     }
   ]
 }

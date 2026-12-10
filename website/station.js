@@ -106,7 +106,7 @@ function humanSize(bytes) {
 
 function showDialog(title, ...children) {
   $("dialog-title").textContent = title;
-  $("dialog-body").replaceChildren(...children);
+  $("dialog-body").replaceChildren(...children.filter((child) => child != null));
   if (!$("dialog").open) $("dialog").showModal();
   report();
 }
