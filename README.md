@@ -26,13 +26,15 @@ Open [the local material library](http://127.0.0.1:9011/ui). Use `serve --port 9
 
 ## Manage artwork
 
-- Right-click the collection background and choose **新建文件夹**. Right-click a folder card to rename it.
+- Right-click the collection background and choose **新建文件夹**. Right-click a folder card to rename it or use **删除文件夹**. Choose **撤销** to restore the folder and its contents.
 - Open a folder to import into its canvas. Choose **导入素材** from the canvas menu, drag and drop, or paste from the clipboard. The library keeps original bytes and filenames, including files without a preview.
 - Click a card to view the original and its versions. Right-click for **素材属性 / 添加版本** to rename, move, or add a retained version. Use **标记为 UI 图集** on a UI source image.
 - Drag one card onto another to group them. For a larger group, Ctrl-click or Command-click cards in the same folder and use **归类所选素材**. A group of explicitly UI-marked images becomes a UI atlas. All other groups become material atlases. Each atlas keeps the selected versions and member order.
 - Drag a card to an empty part of the canvas or use the arrow keys while the card is focused. Drag the background to pan and scroll to zoom. To copy exact originals into a physical folder, choose **放置文件** and enter a path under `Library/placed/`.
 
 The library lives in `Library/` by default. Run `bin/artwork_station.py --library <path> serve` with the same Python interpreter to use another directory. Originals, version metadata, canvas coordinates, and split output all stay on the local disk. Back up the library directory with the service stopped to capture its SQLite catalog and files together.
+
+To recover a folder from an earlier deletion, run `bin/artwork_station.py trash` with the launch interpreter to find its ID, then run `bin/artwork_station.py trash --restore <folder-id>` with the same library selection.
 
 ## Split an atlas
 

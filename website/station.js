@@ -31,10 +31,11 @@ function field(label, control) {
   return element("label", { class: "field" }, element("span", {}, label), control);
 }
 
-function report(message = "", error = false) {
+function report(message = "", error = false, action = null) {
   const box = $("dialog").open ? $("dialog-notice") : $("imageDialog").open ? $("imageNotice") : $("notice");
   box.hidden = !message;
   box.textContent = message;
+  if (action) box.append(action);
   box.dataset.error = String(error);
 }
 
@@ -202,7 +203,7 @@ function folderCard(folder, url, own = false) {
   if (contents.length) cover.append(element("span", { class: "material-folder-count" }, String(contents.length)));
   const title = own ? "本层素材" : folder.name;
   return routeLink(element("a", { class: "material-folder", "aria-label": title, draggable: "false",
-    "data-folder": own || folder.id.startsWith(LEGACY_FOLDER_PREFIX) ? undefined : folder.id }, cover,
+    "data-folder": own ? undefined : folder.id }, cover,
     element("span", { class: "material-folder-caption" }, element("strong", {}, title))), url);
 }
 
@@ -381,6 +382,25 @@ function renameFolder(folder) {
   }, "保存", folder.name);
 }
 
+async function deleteFolder(folder) {
+  const endpoint = "/api/folders/" + folder.id;
+  await request(endpoint + "/trash", {});
+  state.selected.clear();
+  await refresh();
+  const undo = button("撤销", task(async () => {
+    undo.disabled = true;
+    try {
+      const restored = await request(endpoint + "/restore", {});
+      await refresh();
+      report("已恢复 " + restored.name);
+    } catch (error) {
+      undo.disabled = false;
+      report(error.message, true, undo);
+    }
+  }));
+  report("已删除 " + folder.name, false, undo);
+}
+
 function createAtlas(ids = [...state.selected]) {
   if (!ids.length) { report("请选择要归类的素材"); return; }
   formDialog("归类素材", "图集名称", async (name) => {
@@ -415,7 +435,10 @@ function openFolderMenu(event) {
   const folderId = event.target.closest("[data-folder]")?.dataset.folder;
   const folder = state.folders.find((entry) => entry.id === folderId);
   const items = [menuButton("新建文件夹", createFolder)];
-  if (folder) items.push(menuButton("重命名文件夹", () => renameFolder(folder)));
+  if (folder) {
+    items.push(menuButton("重命名文件夹", () => renameFolder(folder)),
+      menuButton("删除文件夹", () => deleteFolder(folder), "danger"));
+  }
   showContextMenu(event, items);
 }
 

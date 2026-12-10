@@ -25,6 +25,8 @@ def arguments():
     site.add_argument("--port", type=int, default=9011)
     align = commands.add_parser("align", help="Read the effective YoFaAssets rules")
     align.add_argument("--write-bundle", action="store_true", help="Refresh the maintained offline defaults")
+    trash = commands.add_parser("trash", help="List or restore deleted folders")
+    trash.add_argument("--restore", metavar="FOLDER_ID")
     for name in ("inspect", "split", "place"):
         command = commands.add_parser(name)
         command.add_argument("id", help="Material or atlas ID from the website")
@@ -61,6 +63,11 @@ def main():
         library = Library(options.library)
         if options.command == "serve":
             serve(options.port, library, alignment)
+        elif options.command == "trash":
+            if options.restore:
+                print_json(library.restore_folder(options.restore))
+            else:
+                print_json({"folders": library.trashed_folders()})
         elif options.command == "inspect":
             scope = library.source_scope(options.id, options.version)
             for member in scope["members"]:

@@ -30,6 +30,18 @@ CREATE TABLE IF NOT EXISTS folders (
     UNIQUE(parent, name COLLATE NOCASE)
 );
 INSERT OR IGNORE INTO folders VALUES ('root', '', NULL);
+CREATE TABLE IF NOT EXISTS folder_trash (
+    folder TEXT PRIMARY KEY REFERENCES folders(id),
+    parent TEXT NOT NULL REFERENCES folders(id),
+    deleted TEXT NOT NULL
+);
+CREATE VIEW IF NOT EXISTS active_folders AS
+    WITH RECURSIVE tree(id, name, parent) AS (
+        SELECT id, name, parent FROM folders WHERE id = 'root'
+        UNION ALL
+        SELECT f.id, f.name, f.parent FROM folders f JOIN tree t ON f.parent = t.id
+    )
+    SELECT id, name, parent FROM tree;
 CREATE TABLE IF NOT EXISTS materials (
     id TEXT PRIMARY KEY, name TEXT NOT NULL,
     folder TEXT NOT NULL REFERENCES folders(id), ui INTEGER NOT NULL DEFAULT 0,
@@ -155,8 +167,10 @@ class Library:
 
     @staticmethod
     def folder(database, folder):
-        if not database.execute("SELECT 1 FROM folders WHERE id = ?", (folder,)).fetchone():
+        entry = database.execute("SELECT * FROM active_folders WHERE id = ?", (folder,)).fetchone()
+        if entry is None:
             raise LibraryError("找不到素材文件夹")
+        return entry
 
     def create_folder(self, name, parent):
         folder_id = uuid4().hex
@@ -166,10 +180,54 @@ class Library:
         return folder_id
 
     def rename_folder(self, folder_id, name):
-        identifier(folder_id)
+        if folder_id == ROOT_FOLDER:
+            raise LibraryError("不能重命名素材库根目录")
         with self.connect(write=True) as database:
             self.folder(database, folder_id)
             database.execute("UPDATE folders SET name = ? WHERE id = ?", (title(name), folder_id))
+
+    def trash_folder(self, folder_id):
+        if folder_id == ROOT_FOLDER:
+            raise LibraryError("不能删除素材库根目录")
+        with self.connect(write=True) as database:
+            if database.execute("SELECT 1 FROM folder_trash WHERE folder = ?", (folder_id,)).fetchone():
+                return
+            folder = self.folder(database, folder_id)
+            database.execute("INSERT INTO folder_trash VALUES (?, ?, ?)", (folder_id, folder["parent"], now()))
+            database.execute("UPDATE folders SET parent = NULL WHERE id = ?", (folder_id,))
+
+    def trashed_folders(self):
+        with self.connect() as database:
+            return [dict(row) for row in database.execute(
+                """SELECT f.id, f.name, t.parent, t.deleted
+                   FROM folder_trash t JOIN folders f ON f.id = t.folder
+                   ORDER BY t.deleted DESC, t.rowid DESC"""
+            )]
+
+    def restore_folder(self, folder_id):
+        with self.connect(write=True) as database:
+            folder = database.execute(
+                """SELECT f.name, coalesce(p.id, ?) AS parent
+                   FROM folder_trash t JOIN folders f ON f.id = t.folder
+                   LEFT JOIN active_folders p ON p.id = t.parent
+                   WHERE f.id = ?""",
+                (ROOT_FOLDER, folder_id),
+            ).fetchone()
+            if folder is None:
+                return dict(self.folder(database, folder_id))
+            parent = folder["parent"]
+            name = folder["name"]
+            number = 2
+            while database.execute(
+                "SELECT 1 FROM folders WHERE parent = ? AND name COLLATE NOCASE = ?",
+                (parent, name),
+            ).fetchone():
+                suffix = f" ({number})"
+                name = folder["name"][:180 - len(suffix)] + suffix
+                number += 1
+            database.execute("UPDATE folders SET parent = ?, name = ? WHERE id = ?", (parent, name, folder_id))
+            database.execute("DELETE FROM folder_trash WHERE folder = ?", (folder_id,))
+            return {"id": folder_id, "name": name, "parent": parent}
 
     @staticmethod
     def version(database, material_id, version_id=None):
@@ -199,14 +257,18 @@ class Library:
 
     def catalog(self):
         with self.connect() as database:
-            folders = [dict(row) for row in database.execute("SELECT * FROM folders ORDER BY name")]
+            folders = [dict(row) for row in database.execute("SELECT * FROM active_folders ORDER BY name")]
             materials = [
                 self.version(database, row["id"])
-                for row in database.execute("SELECT id FROM materials ORDER BY rowid DESC")
+                for row in database.execute(
+                    "SELECT m.id FROM materials m JOIN active_folders f ON f.id = m.folder ORDER BY m.rowid DESC"
+                )
             ]
             atlases = [
                 {**dict(row), "members": self.atlas_members(database, row["id"])}
-                for row in database.execute("SELECT * FROM atlases ORDER BY rowid DESC")
+                for row in database.execute(
+                    "SELECT a.* FROM atlases a JOIN active_folders f ON f.id = a.folder ORDER BY a.rowid DESC"
+                )
             ]
         return {"folders": folders, "materials": materials, "atlases": atlases}
 
@@ -250,6 +312,7 @@ class Library:
                     )
                 else:
                     current = self.version(database, material_id)
+                    self.folder(database, current["folder"])
                     if current["version"] != expected:
                         raise LibraryError("素材版本已变化，请刷新后再添加版本")
                     if current["ui"] and width is None:
@@ -272,6 +335,7 @@ class Library:
     def update_material(self, material_id, *, folder=None, name=None, ui=None, position=None):
         with self.connect(write=True) as database:
             current = self.version(database, material_id)
+            self.folder(database, current["folder"])
             if folder is not None:
                 self.folder(database, folder)
             if ui is not None and type(ui) is not bool:
@@ -339,7 +403,11 @@ class Library:
 
     def dissolve_atlas(self, atlas_id):
         with self.connect(write=True) as database:
-            if database.execute("DELETE FROM atlases WHERE id = ?", (atlas_id,)).rowcount != 1:
+            removed = database.execute(
+                "DELETE FROM atlases WHERE id = ? AND folder IN (SELECT id FROM active_folders)",
+                (atlas_id,),
+            )
+            if removed.rowcount != 1:
                 raise LibraryError("找不到图集")
 
     def source_scope(self, scope, version=None):

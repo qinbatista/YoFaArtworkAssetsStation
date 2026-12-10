@@ -35,6 +35,13 @@
           "symbol": "Library.place",
           "anchor": "def place(self, scope, folder, version=None):",
           "summary": "Publish an exact local copy to the chosen placement directory."
+        },
+        {
+          "id": "trash-folder",
+          "file": "station/library.py",
+          "symbol": "Library.trash_folder",
+          "anchor": "def trash_folder(self, folder_id):",
+          "summary": "Detach a folder transactionally and retain its parent for restoration."
         }
       ],
       "dependencies": [

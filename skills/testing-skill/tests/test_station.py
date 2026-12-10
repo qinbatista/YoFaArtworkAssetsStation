@@ -139,6 +139,44 @@ class ArtworkStationTests(unittest.TestCase):
             self.assertEqual(inspection["members"][0]["version"], item["version"])
             self.assertEqual(self.request("/api/materials/" + item["id"] + "/original"), revision)
 
+    def test_deleted_folder_survives_reopen_and_restores_its_contents(self):
+        _, image = artwork(3)
+        with self.website():
+            parent = self.request("/api/folders", {"name": "图标"})["id"]
+            child = self.request("/api/folders", {"name": "角色", "parent": parent})["id"]
+            asset = self.upload(image, "角色.png", child)
+            atlas = self.request("/api/atlases", {
+                "name": "图集", "folder": child, "members": [asset["id"]],
+            })
+            endpoint = "/api/folders/" + parent
+            self.request(endpoint + "/trash", {})
+            self.request(endpoint + "/trash", {})
+            catalog = self.request("/api/library")
+            self.assertEqual([item["id"] for item in catalog["folders"]], ["root"])
+            self.assertEqual(catalog["materials"], [])
+            self.assertEqual(catalog["atlases"], [])
+            with self.assertRaises(HTTPError) as archived:
+                self.request("/api/atlases/" + atlas["id"], {"dissolve": True})
+            self.assertEqual(archived.exception.code, 400)
+            archived.exception.close()
+            replacement = self.request("/api/folders", {"name": "图标"})["id"]
+
+        self.assertEqual([folder["id"] for folder in self.cli("trash")["folders"]], [parent])
+        restored = self.cli("trash", "--restore", parent)
+        self.assertEqual(restored, {"id": parent, "name": "图标 (2)", "parent": "root"})
+        with self.website():
+            catalog = self.request("/api/library")
+            folders = {item["id"]: item for item in catalog["folders"]}
+            self.assertEqual(folders[replacement]["name"], "图标")
+            self.assertEqual(folders[parent], restored)
+            self.assertEqual(folders[child]["parent"], parent)
+            self.assertEqual(catalog["materials"][0]["version"], asset["version"])
+            self.assertEqual(catalog["atlases"][0]["members"][0]["version"], asset["version"])
+            self.assertEqual(self.request("/api/materials/" + asset["id"] + "/original"), image)
+            self.request(endpoint + "/trash", {})
+            self.assertEqual(self.request(endpoint + "/restore", {}), restored)
+        self.assertEqual(self.cli("trash")["folders"], [])
+
     def test_ui_collection_writes_editable_layers_at_independent_positions(self):
         with self.website():
             sources = [artwork(2), artwork(17)]

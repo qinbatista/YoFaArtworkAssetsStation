@@ -14,6 +14,8 @@ This is the local-workspace adaptation of YoFaAssets `skills/assets-management`.
 
 Use the interpreter and library selection that started the website. Follow the [launch instructions](../../README.md#start) for host-specific commands.
 
+**删除文件夹** hides a folder and its descendants in the local catalog while retaining their IDs and contents. Use **撤销** immediately or use the [local recovery command](../../README.md#manage-artwork) for an earlier deletion.
+
 ## Source alignment
 
 Run `python -B bin/artwork_station.py align`. When `changedGuidance` lists a path, open that file in the resolved YoFaAssets checkout and check its scope before applying the local workflow. Use the adjacent `YoFaAssets` checkout or the one explicitly configured by the operator. The station uses its bundled contract independently when that checkout is unavailable.

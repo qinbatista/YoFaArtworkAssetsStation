@@ -24,7 +24,7 @@ STATIC = {
 }
 GUIDES = {"assets-management", "asset-atlas-split", "ui-split", "ui-collection-split"}
 MATERIAL_ROUTE = re.compile(r"/api/materials/([a-f0-9]{32})(?:/(preview|original))?")
-FOLDER_ROUTE = re.compile(r"/api/folders/([a-f0-9]{32})")
+FOLDER_ROUTE = re.compile(r"/api/folders/([a-f0-9]{32}|workspace-[a-z0-9-]+)(?:/(trash|restore))?")
 ATLAS_ROUTE = re.compile(r"/api/atlases/([a-f0-9]{32})")
 SPLIT_FILE = re.compile(
     r"/api/split-files/([a-f0-9]{32})/(manifest\.json|[a-f0-9]{32}-[a-f0-9]{32}\.psd|components/[a-f0-9]{64}\.png)"
@@ -198,6 +198,11 @@ class StationHandler(BaseHTTPRequestHandler):
             return self.send_json({"id": folder}, 201)
         folder = FOLDER_ROUTE.fullmatch(path)
         if folder:
+            if folder[2] == "trash":
+                self.library.trash_folder(folder[1])
+                return self.send_json({"id": folder[1]})
+            if folder[2] == "restore":
+                return self.send_json(self.library.restore_folder(folder[1]))
             self.library.rename_folder(folder[1], body.get("name"))
             return self.send_json({"id": folder[1]})
         material = MATERIAL_ROUTE.fullmatch(path)
