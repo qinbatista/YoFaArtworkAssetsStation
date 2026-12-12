@@ -5,6 +5,8 @@ description: Verify the artwork station's local HTTP, SQLite, file, atlas split 
 
 # Artwork Station testing
 
+For a mirror update, verify the listed file hashes before testing behavior. Exercise local fallback separately from linked mode so the sibling checkout cannot hide a missing bundled rule.
+
 Run focused checks using the launch interpreter. Set `STATION_TEST_ROOT` to an existing isolated project Cache run before executing the maintained tests.
 
 | Purpose | Level | Test owner | Runner |

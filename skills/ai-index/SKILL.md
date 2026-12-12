@@ -5,6 +5,8 @@ description: Route standalone artwork library, website, atlas split, and YoFaAss
 
 # Artwork Station AI index
 
+For a Skill mismatch, check [alignment](alignment.md) and the [mirror manifest](../../mirror.json) before editing. The station owns library behavior and its tests. YoFaAssets publishes the portable split procedures.
+
 Use [index.json](index.json) to select a focused module. Read the selected module and its applicable dependencies.
 
 | Work | Route |
