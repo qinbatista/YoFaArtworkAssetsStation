@@ -1,6 +1,6 @@
 ---
 name: assets-management
-description: Save, classify, version, and place original material in the standalone local artwork station.
+description: "Import, classify, version or place local materials in the standalone station. Identify the retained original by material ID and revision before selecting a split."
 ---
 
 # Assets Management

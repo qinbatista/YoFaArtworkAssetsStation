@@ -1,6 +1,6 @@
 ---
 name: ui-split
-description: Choose the local ordinary or collection UI workflow and export editable PSDs at original canvas size.
+description: "Select a local Photoshop workflow by the source selection. Route one retained UI original to Ordinary and a group with reused components to Collection."
 ---
 
 # UI Split

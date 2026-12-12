@@ -1,6 +1,6 @@
 ---
 name: ui-collection-split
-description: Split the selected originals of a local UI atlas into positioned Photoshop layers and reusable component PNGs.
+description: "Export a local UI atlas to one editable PSD per member. Track each source version and preserve every placement of shared artwork, even for identical originals."
 ---
 
 # Collection UI Split

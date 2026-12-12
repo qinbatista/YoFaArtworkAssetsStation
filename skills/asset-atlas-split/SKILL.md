@@ -1,6 +1,6 @@
 ---
 name: asset-atlas-split
-description: Split local material images or sheets into source-bound component PNGs and a coverage manifest.
+description: "Extract reusable component PNGs and record sheet coverage for a local material atlas. Use UI Split when the deliverable is an editable interface PSD."
 ---
 
 # Asset Atlas Split

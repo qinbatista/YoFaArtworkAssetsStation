@@ -1,6 +1,6 @@
 ---
 name: ui-ordinary-split
-description: Split one selected UI original into editable local Photoshop layers with source-pixel positions.
+description: "Turn one retained UI image into a layered PSD at its original coordinates. Choose the material version before planning individual layers."
 ---
 
 # Ordinary UI Split
